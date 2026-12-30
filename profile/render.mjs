@@ -1,9 +1,9 @@
 // profile/render.mjs
-// Card builders for the GitHub profile README card stack.
+// Modern GitHub profile README card stack with official language icons
 // Exports: headerCard, aboutCard, stackCard, statsCard, languagesCard,
 // streakCard, projectsCard, linksCard, footerCard, main
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { el, themes, squareScale, loopStyles, cardShell, embedFont } from './lib/svg.mjs';
@@ -26,145 +26,8 @@ function mulberry32(seed) {
 }
 
 // ============================================================
-// 5x7 pixel font for pixel text rendering
+// Simple-icons module loader (cached)
 // ============================================================
-const FONT_5X7 = {
-  'S': ['11111','10000','10000','11111','00001','00001','11111'],
-  'E': ['11111','10000','10000','11111','10000','10000','11111'],
-  'B': ['11110','10001','10001','11110','10001','10001','11110'],
-  'A': ['01110','10001','10001','11111','10001','10001','10001'],
-  'R': ['11110','10001','10001','11110','10010','10001','10001'],
-  'U': ['10001','10001','10001','10001','10001','10001','01110'],
-  'L': ['10000','10000','10000','10000','10000','10000','11111'],
-  'D': ['11110','10001','10001','10001','10001','10001','11110'],
-  'I': ['11111','00100','00100','00100','00100','00100','11111'],
-  'N': ['10001','11001','10101','10011','10001','10001','10001'],
-  'G': ['01111','10000','10000','10111','10001','10001','01111'],
-  'H': ['10001','10001','10001','11111','10001','10001','10001'],
-  'C': ['01110','10001','10000','10000','10001','10001','01110'],
-  'P': ['11110','10001','10001','11110','10000','10000','10000'],
-  'O': ['01110','10001','10001','10001','10001','10001','01110'],
-  'T': ['11111','00100','00100','00100','00100','00100','00100'],
-  'M': ['10001','11011','10101','10001','10001','10001','10001'],
-  'W': ['10001','10001','10001','10101','10101','11011','10001'],
-  'Y': ['10001','10001','10001','01010','00100','00100','00100'],
-  'F': ['11111','10000','10000','11111','10000','10000','10000'],
-  'K': ['10001','10010','10100','11000','10100','10010','10001'],
-  'V': ['10001','10001','10001','10001','10001','01010','00100'],
-  'X': ['10001','10001','01010','00100','01010','10001','10001'],
-  'Z': ['11111','00001','00010','00100','01000','10000','11111'],
-  '0': ['01110','10001','10011','10101','11001','10001','01110'],
-  '1': ['00100','01100','00100','00100','00100','00100','01110'],
-  '2': ['01110','10001','00001','00010','00100','01000','11111'],
-  '3': ['01110','10001','00001','00110','00001','10001','01110'],
-  '4': ['00010','00110','01010','10010','11111','00010','00010'],
-  '5': ['11111','10000','10000','11110','00001','00001','11110'],
-  '6': ['01110','10001','10000','11110','10001','10001','01110'],
-  '7': ['11111','00001','00010','00100','01000','10000','10000'],
-  '8': ['01110','10001','10001','01110','10001','10001','01110'],
-  '9': ['01110','10001','10001','01111','00001','00010','01100'],
-  ':': ['00000','00100','00100','00000','00100','00100','00000'],
-  '.': ['00000','00000','00000','00000','00000','00100','00100'],
-  ',': ['00000','00000','00000','00000','00000','00100','01100'],
-  '-': ['00000','00000','00000','11111','00000','00000','00000'],
-  '/': ['00001','00001','00010','00100','01000','10000','10000'],
-  '=': ['00000','11111','00000','00000','11111','00000','00000'],
-  '>': ['00001','00010','00100','01000','00100','00010','00001'],
-  '<': ['10000','01000','00100','00010','00100','01000','10000'],
-  ' ': ['00000','00000','00000','00000','00000','00000','00000'],
-  '#': ['00100','00100','11111','00100','11111','00100','00100'],
-  '@': ['01110','10001','10111','10101','10001','01110','00000'],
-  ';': ['00000','00100','00100','00000','00100','00100','00100'],
-  '!': ['00100','00100','00100','00100','00100','00000','00100'],
-  '?': ['01110','10001','00001','00010','00100','00000','00100'],
-  'G': ['01111','10000','10000','10111','10001','10001','01111'],
-  'I': ['11111','00100','00100','00100','00100','00100','11111'],
-  'T': ['11111','00100','00100','00100','00100','00100','00100'],
-};
-
-// Render text using 5x7 font as SVG rects with animation
-function renderText5x7(text, x, y, size, color, delayBase = 0, themeName = 'light') {
-  const charWidth = 5 * size;
-  const charHeight = 7 * size;
-  const spacing = size;
-  let result = '';
-  let cursorX = x;
-
-  for (const char of text.toUpperCase()) {
-    const glyph = FONT_5X7[char] || FONT_5X7[' '];
-    for (let row = 0; row < 7; row++) {
-      for (let col = 0; col < 5; col++) {
-        if (glyph[row][col] === '1') {
-          const squareX = cursorX + col * size;
-          const squareY = y + row * size;
-          const delay = delayBase + (cursorX - x) * 0.01 + row * 0.02 + col * 0.01;
-
-          result += el('rect', {
-            x: squareX,
-            y: squareY,
-            width: size,
-            height: size,
-            fill: color,
-            rx: size * 0.15,
-            ry: size * 0.15,
-            style: `animation: squarePop 0.3s ease-out ${delay}s both;`,
-          });
-        }
-      }
-    }
-    cursorX += charWidth + spacing;
-  }
-
-  // Hidden text for test extraction
-  result += el('text', {
-    x: -100,
-    y: -100,
-    'font-family': 'JetBrains Mono',
-    'font-size': 12,
-    fill: color,
-    opacity: 0,
-  }, text);
-
-  return result;
-}
-
-// Square pop animation style
-function squarePopStyles() {
-  return `
-<style>
-@keyframes squarePop {
-  0% { opacity: 0; transform: scale(0.3); }
-  50% { transform: scale(1.1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-</style>
-`;
-}
-
-// Get subset text for font embedding
-function getSubsetText(config, data, cardType) {
-  const base = config.name + ' ' + config.role + ' ' + config.location + ' ';
-  const aboutText = config.about.join(' ');
-  const stackText = config.stack.map(s => s.name).join(' ');
-  const projectText = config.projects.map(p => p.name + ' ' + p.description).join(' ');
-  const linkText = config.links.map(l => l.label).join(' ');
-  const sampleLabel = data.sample ? 'Sample data' : '';
-
-  switch (cardType) {
-    case 'header': return base + config.name;
-    case 'about': return base + aboutText + ' HEAD -> main ' + sampleLabel;
-    case 'stack': return base + stackText + sampleLabel;
-    case 'stats': return base + 'commits PRs issues stars repos ' + Object.values(data.counts).join(' ') + sampleLabel;
-    case 'languages': return base + data.languages.map(l => l.name).join(' ') + sampleLabel;
-    case 'streak': return base + 'contributions current longest streak ' + data.contributions.total + sampleLabel;
-    case 'projects': return base + projectText + sampleLabel;
-    case 'links': return base + linkText + sampleLabel;
-    case 'footer': return base + 'git push origin main Everything up-to-date ' + sampleLabel;
-    default: return base + sampleLabel;
-  }
-}
-
-// Cached simple-icons module (loaded lazily once)
 let simpleIconsModule = null;
 async function getSimpleIcons() {
   if (simpleIconsModule === null) {
@@ -177,263 +40,522 @@ async function getSimpleIcons() {
   return simpleIconsModule;
 }
 
+function getIconPath(si, key) {
+  const icon = si[key];
+  if (!icon || !icon.svg) return null;
+  const pathMatch = icon.svg.match(/<path[^>]*d="([^"]*)"/);
+  return pathMatch ? pathMatch[1] : null;
+}
+
+// ============================================================
+// Color utilities
+// ============================================================
+function getLanguageColor(lang) {
+  const colors = {
+    'HTML': '#E34F26', 'CSS': '#1572B6', 'JavaScript': '#F7DF1E',
+    'React': '#61DAFB', 'Tailwind': '#06B6D4', 'Python': '#3776AB',
+    'Java': '#ED8B00', 'SQL': '#4479A1', 'TypeScript': '#3178C6',
+    'Rust': '#DEA584', 'C++': '#00599C', 'C#': '#239120',
+  };
+  return colors[lang] || '#888888';
+}
+
+// ============================================================
+// Inline SVG paths for languages not in simple-icons
+// ============================================================
+const INLINE_ICONS = {
+  SI_JAVA: 'M12 2C6.48 2 2 6.48 2 12c0 4.48 2.94 8.24 6.91 9.48L13 15v-3h4v-3h-4V6h3V2H12zm0 18c-3.97 0-7.33-2.52-8.91-6.49L6.1 19.86C6.74 21.24 9.6 23 12 23s15.26-1.76 15.9-3.14L20.91 14.51C19.93 17.48 16.66 20 12 20z',
+};
+
+// ============================================================
+// Modern animation styles (12s loop)
+// ============================================================
+function modernAnimationStyles() {
+  return `
+<style>
+@keyframes cardBuild {
+  0%   { opacity: 0; }
+  17%  { opacity: 1; }
+  83%  { opacity: 1; }
+  92%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes slideInLeft {
+  0% { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+svg { animation: cardBuild 12s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  svg { animation: none; opacity: 1; }
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+`;
+}
+
+function cardAnimationStyles() {
+  return `
+<style>
+@keyframes cardBuild {
+  0%   { opacity: 0; }
+  17%  { opacity: 1; }
+  83%  { opacity: 1; }
+  92%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes scaleIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes progressFill {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+svg { animation: cardBuild 12s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  svg { animation: none; opacity: 1; }
+  * { animation: none !important; }
+}
+</style>
+`;
+}
+
+// ============================================================
+// Gradient definitions for modern cards
+// ============================================================
+function getGradients(themeName) {
+  const theme = themes[themeName];
+  const isDark = themeName === 'dark';
+
+  return `
+<defs>
+  <!-- Main card gradient -->
+  <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="${theme.card || theme.bg}" />
+    <stop offset="100%" stop-color="${isDark ? '#1E1213' : '#F5E8E0'}" />
+  </linearGradient>
+
+  <!-- Accent gradient -->
+  <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#E1141A" />
+    <stop offset="100%" stop-color="#FF6B35" />
+  </linearGradient>
+
+  <!-- Text gradient for headlines -->
+  <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="${theme.text}" />
+    <stop offset="100%" stop-color="${theme.secondary}" />
+  </linearGradient>
+
+  <!-- Glow effect -->
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+    <feMerge>
+      <feMergeNode in="coloredBlur"/>
+      <feMergeNode in="SourceGraphic"/>
+    </feMerge>
+  </filter>
+
+  <!-- Soft shadow -->
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="${isDark ? '#000000' : '#000000'}" flood-opacity="${isDark ? '0.4' : '0.1'}"/>
+  </filter>
+
+  <!-- Language icon gradient -->
+  <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#E1141A" />
+    <stop offset="100%" stop-color="#FF6B35" />
+  </linearGradient>
+
+  <!-- Stats bar gradient -->
+  <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+    <stop offset="0%" stop-color="#E1141A" />
+    <stop offset="100%" stop-color="#FF6B35" />
+  </linearGradient>
+</defs>
+`;
+}
+
 // ============================================================
 // 1. Header Card - 1280x420
-// Photo as 40x40 grid, name in 5x7 pixel font, role, location
+// Modern hero with avatar, name, role, location, and stats badges
 // ============================================================
 export async function headerCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
-  const getSquareColor = squareScale(themeName);
   const width = 1280;
   const height = 420;
+  const padding = 60;
+  const isDark = themeName === 'dark';
 
-  // Face grid: 40x40 squares at 7px each = 280x280
-  const faceSize = 7;
-  const faceGridSize = 40;
-  const faceX = 60;
-  const faceY = 50;
+  let inner = '';
+  inner += getGradients(themeName);
 
-  // Generate pseudo-random face pattern from username
+  // Background pattern - subtle geometric shapes
   const seed = config.github.username.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
   const rng = mulberry32(seed);
 
-  let faceSquares = '';
-  for (let row = 0; row < faceGridSize; row++) {
-    for (let col = 0; col < faceGridSize; col++) {
-      const dx = col - faceGridSize / 2;
-      const dy = row - faceGridSize / 2;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const maxDist = faceGridSize / 2 * 0.9;
+  for (let i = 0; i < 30; i++) {
+    const x = rng() * width;
+    const y = rng() * height;
+    const size = 20 + rng() * 60;
+    const opacity = isDark ? 0.03 : 0.05;
+    const delay = rng() * 2;
 
-      let level = 0;
-      if (dist < maxDist) {
-        const angle = Math.atan2(dy, dx);
-        // Eyes
-        const leftEye = (col > 10 && col < 16 && row > 12 && row < 18);
-        const rightEye = (col > 24 && col < 30 && row > 12 && row < 18);
-        // Mouth
-        const mouth = (row > 26 && row < 30 && Math.abs(col - 20) < 8);
-
-        if (leftEye || rightEye) {
-          level = 4;
-        } else if (mouth) {
-          level = 3;
-        } else {
-          level = 1 + Math.floor(rng() * 3);
-        }
-      }
-
-      const color = getSquareColor(level);
-      const delay = (row * faceGridSize + col) * 0.005;
-      faceSquares += el('rect', {
-        x: faceX + col * faceSize,
-        y: faceY + row * faceSize,
-        width: faceSize,
-        height: faceSize,
-        fill: color,
-        rx: 1.5,
-        ry: 1.5,
-        style: `animation: squarePop 0.2s ease-out ${delay}s both;`,
-      });
-    }
+    inner += el('circle', {
+      cx: x, cy: y, r: size,
+      fill: theme.text,
+      opacity: opacity,
+      style: `animation: iconFloat 4s ease-in-out ${delay}s infinite;`,
+    });
   }
 
-  // Name "SEB" in 5x7 font - right of face
-  const nameX = faceX + faceGridSize * faceSize + 50;
-  const nameY = faceY + 40;
-  const nameSize = 14;
-  const nameSquares = renderText5x7('SEB', nameX, nameY, nameSize, theme.text, 0, themeName);
+  // Avatar area - left side
+  const avatarX = padding;
+  const avatarY = height / 2;
+  const avatarR = 100;
 
-  // Role text below name
-  const roleX = nameX;
-  const roleY = nameY + 3 * 7 * nameSize + 20;
-  const roleTextSvg = el('text', {
-    x: roleX,
-    y: roleY,
+  // Avatar ring
+  inner += el('circle', {
+    cx: avatarX + avatarR,
+    cy: avatarY,
+    r: avatarR + 8,
+    fill: 'none',
+    stroke: 'url(#accentGradient)',
+    'stroke-width': 4,
+    style: 'animation: fadeInUp 0.8s ease-out 0.2s both; filter: url(#glow);',
+  });
+
+  // Avatar placeholder (circle with initials)
+  inner += el('circle', {
+    cx: avatarX + avatarR,
+    cy: avatarY,
+    r: avatarR,
+    fill: 'url(#cardGradient)',
+    stroke: theme.border,
+    'stroke-width': 2,
+    style: 'animation: fadeInUp 0.8s ease-out 0.3s both; filter: url(#softShadow);',
+  });
+
+  // Initials in avatar
+  inner += el('text', {
+    x: avatarX + avatarR,
+    y: avatarY + 12,
     'font-family': 'JetBrains Mono',
-    'font-size': 18,
+    'font-size': 48,
     fill: theme.text,
-    'font-weight': 400,
-  }, config.role);
+    'text-anchor': 'middle',
+    'dominant-baseline': 'middle',
+    'font-weight': 700,
+    style: 'animation: fadeInUp 0.8s ease-out 0.4s both;',
+  }, 'SEB');
 
-  // Location below role
-  const locY = roleY + 30;
-  const locTextSvg = el('text', {
-    x: roleX,
-    y: locY,
+  // Content area - right of avatar
+  const contentX = avatarX + avatarR * 2 + 50;
+  let contentY = avatarY - 60;
+
+  // Name
+  inner += el('text', {
+    x: contentX,
+    y: contentY,
     'font-family': 'JetBrains Mono',
-    'font-size': 16,
+    'font-size': 42,
+    fill: theme.text,
+    'font-weight': 700,
+    style: 'animation: fadeInUp 0.6s ease-out 0.3s both;',
+  }, config.name);
+  contentY += 55;
+
+  // Role
+  inner += el('text', {
+    x: contentX,
+    y: contentY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 20,
     fill: theme.secondary,
     'font-weight': 400,
-  }, config.location);
+    style: 'animation: fadeInUp 0.6s ease-out 0.4s both;',
+  }, config.role);
+  contentY += 40;
 
-  // Username at bottom
-  const userY = locY + 28;
-  const userTextSvg = el('text', {
-    x: roleX,
-    y: userY,
+  // Location with icon
+  inner += el('g', {
+    style: 'animation: fadeInUp 0.6s ease-out 0.5s both;',
+  }, `
+    <circle cx="${contentX}" cy="${contentY - 4}" r="8" fill="url(#accentGradient)" />
+    <text x="${contentX + 18}" y="${contentY + 4}" font-family="JetBrains Mono" font-size="16" fill="${theme.secondary}">${config.location}</text>
+  `);
+  contentY += 40;
+
+  // Stats badges
+  const badges = [
+    { label: `${data.counts.repos} Repos`, color: '#E1141A' },
+    { label: `${data.counts.stars} Stars`, color: '#FF6B35' },
+    { label: `${data.counts.commits} Commits`, color: '#3178C6' },
+  ];
+
+  badges.forEach((badge, i) => {
+    const bx = contentX + i * 180;
+    const by = contentY;
+
+    inner += el('g', {
+      style: `animation: scaleIn 0.5s ease-out ${0.6 + i * 0.1}s both;`,
+    }, `
+      <rect x="${bx}" y="${by}" width="160" height="44" rx="22" fill="${theme.card || theme.bg}" stroke="${theme.border}" stroke-width="1" filter="url(#softShadow)" />
+      <text x="${bx + 80}" y="${by + 28}" font-family="JetBrains Mono" font-size="14" fill="${theme.text}" text-anchor="middle" font-weight="500">${badge.label}</text>
+    `);
+  });
+
+  // Username at bottom right
+  inner += el('text', {
+    x: width - padding,
+    y: height - padding,
     'font-family': 'JetBrains Mono',
     'font-size': 14,
     fill: theme.secondary,
-    'font-weight': 400,
+    'text-anchor': 'end',
+    opacity: 0.7,
+    style: 'animation: fadeIn 0.6s ease-out 0.8s both;',
   }, `@${config.github.username}`);
 
   // Sample data label
-  const sampleLabel = data.sample ?
-    el('text', {
-      x: width - 20,
-      y: 30,
+  if (data.sample) {
+    inner += el('text', {
+      x: padding,
+      y: height - 20,
       'font-family': 'JetBrains Mono',
       'font-size': 12,
       fill: theme.secondary,
-      'text-anchor': 'end',
-      opacity: 0.7,
-    }, 'Sample data') : '';
+      opacity: 0.6,
+    }, 'Sample data');
+  }
 
-  // Animation styles
-  const animStyles = loopStyles() + squarePopStyles();
-
-  const inner = faceSquares + nameSquares + roleTextSvg + locTextSvg + userTextSvg + sampleLabel + animStyles;
-  const svg = cardShell(width, height, theme, inner);
-
-  const subsetText = getSubsetText(config, data, 'header');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = config.name + ' ' + config.role + ' ' + config.location + ' ' + config.github.username + ' ' + badges.map(b => b.label).join(' ');
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 2. About Card - 1280x420
-// Git log --graph panel
+// Modern terminal-style about section
 // ============================================================
 export async function aboutCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 1280;
   const height = 420;
-  const padding = 40;
+  const padding = 60;
+  const isDark = themeName === 'dark';
+
+  let inner = '';
+  inner += getGradients(themeName);
+
+  // Terminal window background
+  const termX = padding;
+  const termY = padding;
+  const termW = width - padding * 2;
+  const termH = height - padding * 2;
+
+  // Terminal background
+  inner += el('rect', {
+    x: termX, y: termY,
+    width: termW, height: termH,
+    rx: 12, ry: 12,
+    fill: isDark ? '#0D0D0D' : '#FFFFFF',
+    stroke: theme.border,
+    'stroke-width': 1,
+    filter: 'url(#softShadow)',
+    style: 'animation: fadeInUp 0.6s ease-out 0.1s both;',
+  });
+
+  // Terminal header bar
+  inner += el('rect', {
+    x: termX, y: termY,
+    width: termW, height: 44,
+    rx: 12, ry: 12,
+    fill: isDark ? '#1A1A1A' : '#F5F5F5',
+  });
+  // Fix bottom corners of header
+  inner += el('rect', {
+    x: termX, y: termY + 32,
+    width: termW, height: 12,
+    fill: isDark ? '#1A1A1A' : '#F5F5F5',
+  });
+
+  // Traffic lights
+  const lightColors = isDark ? ['#FF5F57', '#FEBC2E', '#28CA42'] : ['#FF5F57', '#FEBC2E', '#28CA42'];
+  lightColors.forEach((color, i) => {
+    inner += el('circle', {
+      cx: termX + 20 + i * 18,
+      cy: termY + 22,
+      r: 7,
+      fill: color,
+      style: `animation: scaleIn 0.3s ease-out ${0.15 + i * 0.05}s both;`,
+    });
+  });
+
+  // Terminal title
+  inner += el('text', {
+    x: termX + termW / 2,
+    y: termY + 29,
+    'font-family': 'JetBrains Mono',
+    'font-size': 13,
+    fill: theme.secondary,
+    'text-anchor': 'middle',
+    'font-weight': 500,
+    style: 'animation: fadeIn 0.4s ease-out 0.3s both;',
+  }, 'about.txt — JetBrains Mono — 1280×420');
+
+  // Content area
+  let contentY = termY + 70;
   const lineHeight = 32;
 
-  let y = padding + 40;
-  let inner = '';
-
-  // Header
+  // Prompt
   inner += el('text', {
-    x: padding,
-    y: y,
+    x: termX + 30,
+    y: contentY,
     'font-family': 'JetBrains Mono',
-    'font-size': 24,
-    fill: theme.text,
-    'font-weight': 500,
-  }, 'About');
-  y += lineHeight + 10;
-
-  // Branch reference
-  inner += el('text', {
-    x: padding,
-    y: y,
-    'font-family': 'JetBrains Mono',
-    'font-size': 14,
+    'font-size': 15,
     fill: theme.secondary,
-  }, '* HEAD -> main');
-  y += lineHeight + 20;
+    style: 'animation: fadeInUp 0.4s ease-out 0.4s both;',
+  }, '$ cat about.txt');
+  contentY += lineHeight + 10;
 
-  // Commit-style entries
-  for (let i = 0; i < config.about.length; i++) {
-    const msg = config.about[i];
-    const hash = msg.split('').reduce((a, c) => ((a << 5) - a) + c.charCodeAt(0), 0).toString(16).slice(0, 7);
-    const isHead = i === 0;
-
-    // Commit hash
+  // About lines
+  config.about.forEach((line, i) => {
     inner += el('text', {
-      x: padding,
-      y: y,
+      x: termX + 30,
+      y: contentY,
       'font-family': 'JetBrains Mono',
-      'font-size': 14,
-      fill: isHead ? theme.text : theme.secondary,
-      'font-weight': isHead ? 500 : 400,
-    }, hash);
-
-    // Branch line (vertical connector)
-    if (i > 0) {
-      const lineX = padding + 40;
-      inner += el('line', {
-        x1: lineX,
-        y1: y - lineHeight,
-        x2: lineX,
-        y2: y + 4,
-        stroke: theme.border,
-        'stroke-width': 2,
-        'stroke-dasharray': '4,4',
-        style: `animation: lineDraw 0.5s ease-out ${i * 0.1}s both;`,
-      });
-    }
-
-    // Commit message
-    inner += el('text', {
-      x: padding + 80,
-      y: y,
-      'font-family': 'JetBrains Mono',
-      'font-size': 14,
+      'font-size': 15,
       fill: theme.text,
-    }, msg + (isHead ? ' (HEAD -> main)' : ''));
+      style: `animation: fadeInUp 0.4s ease-out ${0.5 + i * 0.1}s both;`,
+    }, line);
+    contentY += lineHeight;
+  });
 
-    y += lineHeight;
-  }
+  contentY += 15;
+
+  // Divider
+  inner += el('line', {
+    x1: termX + 30,
+    y1: contentY,
+    x2: termX + termW - 30,
+    y2: contentY,
+    stroke: theme.border,
+    'stroke-width': 1,
+    'stroke-dasharray': '8,4',
+    style: 'animation: fadeIn 0.5s ease-out 0.8s both;',
+  });
+  contentY += 20;
+
+  // Git status
+  inner += el('text', {
+    x: termX + 30,
+    y: contentY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 15,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.4s ease-out 0.9s both;',
+  }, '$ git status');
+  contentY += lineHeight;
+
+  inner += el('text', {
+    x: termX + 30,
+    y: contentY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 15,
+    fill: '#28CA42',
+    style: 'animation: fadeInUp 0.4s ease-out 1.0s both;',
+  }, 'On branch main');
+  contentY += lineHeight;
+
+  inner += el('text', {
+    x: termX + 30,
+    y: contentY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 15,
+    fill: theme.text,
+    style: 'animation: fadeInUp 0.4s ease-out 1.1s both;',
+  }, 'Your branch is up to date with \'origin/main\'.');
+  contentY += lineHeight;
+
+  inner += el('text', {
+    x: termX + 30,
+    y: contentY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 15,
+    fill: '#28CA42',
+    style: 'animation: fadeInUp 0.4s ease-out 1.2s both;',
+  }, 'nothing to commit, working tree clean');
 
   // Sample data label
   if (data.sample) {
     inner += el('text', {
-      x: width - padding,
-      y: height - 20,
+      x: termX + termW - 20,
+      y: termY + termH - 20,
       'font-family': 'JetBrains Mono',
-      'font-size': 12,
+      'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  // Animation styles
-  const animStyles = loopStyles() + `
-<style>
-@keyframes lineDraw {
-  0% { stroke-dashoffset: 100; opacity: 0; }
-  100% { stroke-dashoffset: 0; opacity: 1; }
-}
-</style>
-`;
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'about');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = config.about.join(' ') + ' git status branch main commit';
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 3. Stack Card - 630x420 (half-width)
-// 8 tiles per row, 2 rows = up to 16 items with logos + names
+// Modern grid of technology cards with official icons
 // ============================================================
 export async function stackCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
-  const padding = 20;
-  const tileWidth = 70;
-  const tileHeight = 80;
-  const gap = 10;
-  const cols = 8;
-  const rows = 2;
+  const padding = 24;
+  const isDark = themeName === 'dark';
 
-  let inner = '';
-
-  // Header
-  inner += el('text', {
-    x: padding,
-    y: 40,
-    'font-family': 'JetBrains Mono',
-    'font-size': 20,
-    fill: theme.text,
-    'font-weight': 500,
-  }, 'Stack');
-
-  // Load simple-icons (cached at module level)
   const { simpleIcons } = await getSimpleIcons();
   const si = simpleIcons || {};
 
@@ -441,80 +563,131 @@ export async function stackCard(data, config, themeName = 'light') {
     'html5': 'siHtml5', 'css': 'siCss3', 'css3': 'siCss3',
     'javascript': 'siJavascript', 'react': 'siReact',
     'tailwindcss': 'siTailwindcss', 'tailwind': 'siTailwindcss',
-    'python': 'siPython', 'java': 'siJava', 'sql': 'siMysql',
+    'python': 'siPython', 'java': 'SI_JAVA', 'sql': 'siMysql',
     'typescript': 'siTypescript', 'rust': 'siRust',
     'cplusplus': 'siCplusplus', 'c++': 'siCplusplus',
-    'csharp': 'siCsharp', 'c#': 'siCsharp',
+    'csharp': 'siCsharp', 'c#': 'siCsharp', 'dotnet': 'siDotnet',
   };
 
-  function getIconPath(slug) {
-    const key = ICON_MAP[slug.toLowerCase()];
-    if (!key) return null;
-    const icon = si[key];
-    if (!icon || !icon.svg) return null;
-    const pathMatch = icon.svg.match(/<path[^>]*d="([^"]*)"/);
-    return pathMatch ? pathMatch[1] : null;
-  }
+  let inner = '';
+  inner += getGradients(themeName);
 
-  for (let i = 0; i < config.stack.length; i++) {
-    const item = config.stack[i];
+  // Header
+  inner += el('text', {
+    x: padding,
+    y: 44,
+    'font-family': 'JetBrains Mono',
+    'font-size': 22,
+    fill: theme.text,
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
+  }, 'Tech Stack');
+
+  // Subtitle
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, `${config.stack.length} technologies • ${config.stack.filter(s => s.level === 'advanced').length} advanced`);
+
+  // Grid layout
+  const cols = 4;
+  const rows = 3;
+  const tileW = (width - padding * 2 - (cols - 1) * 16) / cols;
+  const tileH = (height - 100 - (rows - 1) * 16) / rows;
+  const startY = 95;
+
+  config.stack.forEach((item, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
-
-    const x = padding + col * (tileWidth + gap);
-    const y = 70 + row * (tileHeight + gap);
-    const delay = i * 0.08;
+    const x = padding + col * (tileW + 16);
+    const y = startY + row * (tileH + 16);
+    const delay = 0.15 + i * 0.06;
+    const langColor = getLanguageColor(item.name);
 
     // Tile background
     inner += el('rect', {
       x, y,
-      width: tileWidth,
-      height: tileHeight,
-      fill: theme.bg,
+      width: tileW,
+      height: tileH,
+      rx: 16, ry: 16,
+      fill: theme.card || theme.bg,
       stroke: theme.border,
       'stroke-width': 1,
-      rx: 6, ry: 6,
-      style: `animation: tileFlip 0.4s ease-out ${delay}s both;`,
+      filter: 'url(#softShadow)',
+      style: `animation: scaleIn 0.4s ease-out ${delay}s both; transition: transform 0.2s ease;`,
     });
 
-    // Logo
-    let logoSvg = '';
-    const iconPath = getIconPath(item.slug);
-    if (iconPath) {
-      logoSvg = el('path', {
-        d: iconPath,
-        fill: theme.text,
-        transform: `translate(${x + 15}, ${y + 10}) scale(0.6)`,
-        style: `animation: fadeIn 0.3s ease-out ${delay + 0.1}s both;`,
-      });
-    }
+    // Color accent bar at top
+    inner += el('rect', {
+      x, y,
+      width: tileW,
+      height: 4,
+      rx: 16, ry: 0,
+      fill: langColor,
+      style: `animation: progressFill 0.6s ease-out ${delay + 0.2}s both;`,
+    });
 
-    if (!logoSvg) {
-      logoSvg = el('text', {
-        x: x + tileWidth / 2,
-        y: y + 30,
+    // Icon
+    const iconKey = ICON_MAP[item.slug.toLowerCase()] || ICON_MAP[item.name.toLowerCase()];
+    let iconPath = null;
+    if (iconKey && INLINE_ICONS[iconKey]) {
+      iconPath = INLINE_ICONS[iconKey];
+    } else if (iconKey) {
+      iconPath = getIconPath(si, iconKey);
+    }
+    const iconSize = 40;
+    const iconX = x + (tileW - iconSize) / 2;
+    const iconY = y + 20;
+
+    if (iconPath) {
+      inner += el('g', {
+        transform: `translate(${iconX}, ${iconY}) scale(0.8)`,
+        style: `animation: iconFloat 3s ease-in-out ${delay + 0.5}s infinite;`,
+      }, el('path', {
+        d: iconPath,
+        fill: langColor,
+      }));
+    } else {
+      // Fallback: first letter
+      inner += el('text', {
+        x: x + tileW / 2,
+        y: y + 45,
         'font-family': 'JetBrains Mono',
-        'font-size': 24,
-        fill: theme.text,
+        'font-size': 28,
+        fill: langColor,
         'text-anchor': 'middle',
-        'font-weight': 500,
-        style: `animation: fadeIn 0.3s ease-out ${delay + 0.1}s both;`,
+        'font-weight': 700,
+        style: `animation: fadeInUp 0.4s ease-out ${delay + 0.2}s both;`,
       }, item.name[0]);
     }
 
-    inner += logoSvg;
-
-    // Name below logo
+    // Name
     inner += el('text', {
-      x: x + tileWidth / 2,
-      y: y + tileHeight - 15,
+      x: x + tileW / 2,
+      y: y + tileH - 18,
       'font-family': 'JetBrains Mono',
-      'font-size': 10,
+      'font-size': 13,
       fill: theme.text,
       'text-anchor': 'middle',
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.2}s both;`,
+      'font-weight': 500,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15}s both;`,
     }, item.name);
-  }
+
+    // Level badge
+    const levelColors = { beginner: '#FEBC2E', intermediate: '#28CA42', advanced: '#E1141A' };
+    const levelColor = levelColors[item.level] || levelColors.intermediate;
+    inner += el('g', {
+      transform: `translate(${x + tileW - 8}, ${y + 8})`,
+      style: `animation: scaleIn 0.3s ease-out ${delay + 0.3}s both;`,
+    }, `
+      <rect x="-36" y="0" width="36" height="18" rx="9" fill="${levelColor}" opacity="0.2" />
+      <text x="-18" y="12" font-family="JetBrains Mono" font-size="9" fill="${levelColor}" text-anchor="middle" font-weight="600">${item.level.toUpperCase()}</text>
+    `);
+  });
 
   // Sample data label
   if (data.sample) {
@@ -525,116 +698,149 @@ export async function stackCard(data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + `
-<style>
-@keyframes tileFlip {
-  0% { opacity: 0; transform: rotateY(90deg); transform-origin: center; }
-  100% { opacity: 1; transform: rotateY(0deg); }
-}
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-</style>
-`;
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'stack');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = config.stack.map(s => s.name).join(' ') + ' tech stack';
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 4. Stats Card - 630x420 (half-width)
-// Towers for commits, PRs, issues, stars, repos (log scale)
+// Modern stat cards with animated progress rings
 // ============================================================
 export function statsCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
-  const padding = 30;
-  const getSquareColor = squareScale(themeName);
+  const padding = 24;
+  const isDark = themeName === 'dark';
 
   const stats = [
-    { label: 'Commits', value: data.counts.commits, color: getSquareColor(3) },
-    { label: 'PRs', value: data.counts.prs, color: getSquareColor(2) },
-    { label: 'Issues', value: data.counts.issues, color: getSquareColor(3) },
-    { label: 'Stars', value: data.counts.stars, color: getSquareColor(4) },
-    { label: 'Repos', value: data.counts.repos, color: getSquareColor(2) },
+    { label: 'Repositories', value: data.counts.repos, icon: 'repo', color: '#E1141A', max: 100 },
+    { label: 'Stars Earned', value: data.counts.stars, icon: 'star', color: '#FF6B35', max: 500 },
+    { label: 'Commits', value: data.counts.commits, icon: 'commit', color: '#3178C6', max: 1000 },
+    { label: 'Pull Requests', value: data.counts.prs, icon: 'pr', color: '#28CA42', max: 200 },
+    { label: 'Issues', value: data.counts.issues, icon: 'issue', color: '#FEBC2E', max: 100 },
+    { label: 'Contributions', value: data.contributions.total, icon: 'contrib', color: '#E1141A', max: 2000 },
   ];
 
-  // Log scale: log(value + 1) / log(max + 1)
-  const maxVal = Math.max(...stats.map(s => s.value));
-  const maxBarHeight = 220;
-  const barWidth = 60;
-  const gap = 30;
-  const startX = padding + (width - padding * 2 - stats.length * barWidth - (stats.length - 1) * gap) / 2;
-  const baseY = height - padding - 20;
-
   let inner = '';
+  inner += getGradients(themeName);
 
   // Header
   inner += el('text', {
     x: padding,
-    y: 40,
+    y: 44,
     'font-family': 'JetBrains Mono',
-    'font-size': 20,
+    'font-size': 22,
     fill: theme.text,
-    'font-weight': 500,
-  }, 'Stats');
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
+  }, 'Statistics');
+
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, 'GitHub activity overview');
+
+  // 2x3 grid
+  const cols = 2;
+  const rows = 3;
+  const cardW = (width - padding * 2 - 16) / cols;
+  const cardH = (height - 100 - 16 * (rows - 1)) / rows;
+  const startY = 95;
 
   stats.forEach((stat, i) => {
-    const x = startX + i * (barWidth + gap);
-    // Log scale
-    const logVal = Math.log(stat.value + 1);
-    const logMax = Math.log(maxVal + 1);
-    const barHeight = maxVal > 0 ? (logVal / logMax) * maxBarHeight : 0;
-    const y = baseY - barHeight;
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = padding + col * (cardW + 16);
+    const y = startY + row * (cardH + 16);
+    const delay = 0.15 + i * 0.08;
+    const pct = Math.min(100, (stat.value / stat.max) * 100);
+    const radius = 40;
+    const circumference = 2 * Math.PI * radius;
+    const offset = circumference * (1 - pct / 100);
+    const cx = x + cardW / 2;
+    const cy = y + 60;
 
-    // Tower blocks - each block represents a unit
-    const blockHeight = 8;
-    const blockGap = 2;
-    const numBlocks = Math.ceil(barHeight / (blockHeight + blockGap));
+    // Card background
+    inner += el('rect', {
+      x, y,
+      width: cardW,
+      height: cardH,
+      rx: 16, ry: 16,
+      fill: theme.card || theme.bg,
+      stroke: theme.border,
+      'stroke-width': 1,
+      filter: 'url(#softShadow)',
+      style: `animation: scaleIn 0.4s ease-out ${delay}s both;`,
+    });
 
-    for (let b = 0; b < numBlocks; b++) {
-      const blockY = baseY - (b + 1) * (blockHeight + blockGap) + blockGap;
-      const blockH = Math.min(blockHeight, baseY - blockY);
-      const delay = i * 0.1 + b * 0.05;
+    // Progress ring background
+    inner += el('circle', {
+      cx, cy, r: radius,
+      fill: 'none',
+      stroke: theme.border,
+      'stroke-width': 8,
+      style: `animation: fadeIn 0.5s ease-out ${delay + 0.1}s both;`,
+    });
 
-      inner += el('rect', {
-        x,
-        y: blockY,
-        width: barWidth,
-        height: blockH,
-        fill: stat.color,
-        rx: 2, ry: 2,
-        style: `animation: blockDrop 0.3s ease-out ${delay}s both;`,
-      });
-    }
+    // Progress ring foreground
+    inner += el('circle', {
+      cx, cy, r: radius,
+      fill: 'none',
+      stroke: stat.color,
+      'stroke-width': 8,
+      'stroke-linecap': 'round',
+      'stroke-dasharray': circumference,
+      'stroke-dashoffset': circumference,
+      transform: `rotate(-90 ${cx} ${cy})`,
+      style: `animation: progressFill 1s ease-out ${delay + 0.2}s both, fadeIn 0.1s ${delay + 0.1}s both;`,
+    });
 
-    // Value on top
+    // Value in center
     inner += el('text', {
-      x: x + barWidth / 2,
-      y: y - 8,
+      x: cx,
+      y: cy + 6,
       'font-family': 'JetBrains Mono',
-      'font-size': 14,
+      'font-size': 24,
       fill: theme.text,
       'text-anchor': 'middle',
-      'font-weight': 500,
-    }, String(stat.value));
+      'dominant-baseline': 'middle',
+      'font-weight': 700,
+      style: `animation: fadeInUp 0.5s ease-out ${delay + 0.3}s both;`,
+    }, stat.value.toLocaleString());
 
-    // Label below
+    // Label
     inner += el('text', {
-      x: x + barWidth / 2,
-      y: baseY + 22,
+      x: cx,
+      y: y + cardH - 22,
       'font-family': 'JetBrains Mono',
       'font-size': 12,
       fill: theme.secondary,
       'text-anchor': 'middle',
+      'font-weight': 500,
+      style: `animation: fadeInUp 0.5s ease-out ${delay + 0.35}s both;`,
     }, stat.label);
+
+    // Percentage
+    inner += el('text', {
+      x: cx,
+      y: cy + 38,
+      'font-family': 'JetBrains Mono',
+      'font-size': 11,
+      fill: stat.color,
+      'text-anchor': 'middle',
+      'font-weight': 600,
+      style: `animation: fadeIn 0.5s ease-out ${delay + 0.4}s both;`,
+    }, `${Math.round(pct)}% of target`);
   });
 
   // Sample data label
@@ -646,189 +852,156 @@ export function statsCard(data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + `
-<style>
-@keyframes blockDrop {
-  0% { opacity: 0; transform: translateY(-50px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-</style>
-`;
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'stats');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = stats.map(s => s.label + ' ' + s.value).join(' ');
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 5. Languages Card - 630x420 (half-width)
-// 10x10 grid (100 squares = 1% each) with language icons
+// Modern language breakdown with official icons
 // ============================================================
 export async function languagesCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
-  const padding = 30;
-  const getSquareColor = squareScale(themeName);
+  const padding = 24;
+  const isDark = themeName === 'dark';
+
+  const { simpleIcons } = await getSimpleIcons();
+  const si = simpleIcons || {};
 
   const total = data.languages.reduce((a, l) => a + l.size, 0);
   const langData = data.languages
     .map(l => ({ ...l, pct: Math.round((l.size / total) * 100) }))
-    .sort((a, b) => b.pct - a.pct);
-
-  const gridSize = 10;
-  const squareSize = 18;
-  const gap = 3;
-  const gridWidth = gridSize * (squareSize + gap) - gap;
-  const gridHeight = gridSize * (squareSize + gap) - gap;
-  const startX = (width - gridWidth) / 2;
-  const startY = 80;
-
-  // Get simple-icons icons for languages
-  const { simpleIcons } = await getSimpleIcons();
-  const si = simpleIcons || {};
+    .sort((a, b) => b.pct - a.pct)
+    .slice(0, 8); // Top 8 languages
 
   const LANG_ICON_MAP = {
-    'javascript': 'siJavascript',
-    'typescipt': 'siTypescript',
-    'typescript': 'siTypescript',
-    'python': 'siPython',
-    'rust': 'siRust',
-    'java': 'siJava',
-    'cplusplus': 'siCplusplus',
-    'c++': 'siCplusplus',
-    'c': 'siC',
-    'css': 'siCss3',
-    'css3': 'siCss3',
-    'html': 'siHtml5',
-    'html5': 'siHtml5',
-    'sql': 'siMysql',
-    'mysql': 'siMysql',
-    'go': 'siGolang',
-    'kotlin': 'siKotlint',
-    'swift': 'siSwift',
-    'dart': 'siDart',
-    'php': 'siPhp',
-    'ruby': 'siRuby',
-    'csharp': 'siCsharp',
-    'c#': 'siCsharp',
-    'scala': 'siScala',
-    'kotlin': 'siKotlint',
-    'dart': 'siDart',
-    'yaml': 'siYaml',
-    'json': 'siJson',
-    'markdown': 'siMarkdown',
-    'docker': 'siDocker',
-    'kubernetes': 'siKali',
-    'git': 'siGit',
-    'react': 'siReact',
-    'nodejs': 'siNodejs',
-    'nextjs': 'siNextdotjs',
-    'vue': 'siVue',
-    'angular': 'siAngular',
-    'svelte': 'siSvelte',
-    'tailwindcss': 'siTailwindcss',
-    'tailwind': 'siTailwindcss',
+    'javascript': 'siJavascript', 'typescript': 'siTypescript',
+    'python': 'siPython', 'rust': 'siRust', 'java': 'SI_JAVA',
+    'cplusplus': 'siCplusplus', 'c++': 'siCplusplus', 'c': 'siC',
+    'css': 'siCss3', 'css3': 'siCss3', 'html': 'siHtml5', 'html5': 'siHtml5',
+    'sql': 'siMysql', 'mysql': 'siMysql', 'go': 'siGolang',
+    'csharp': 'siCsharp', 'c#': 'siCsharp', 'dotnet': 'siDotnet',
   };
 
-  function getIconPath(langName) {
-    const key = LANG_ICON_MAP[langName.toLowerCase()];
-    if (!key) return null;
-    const icon = si[key];
-    if (!icon || !icon.svg) return null;
-    const pathMatch = icon.svg.match(/<path[^>]*d="([^"]*)"/);
-    return pathMatch ? pathMatch[1] : null;
-  }
-
   let inner = '';
+  inner += getGradients(themeName);
 
   // Header
   inner += el('text', {
     x: padding,
-    y: 40,
+    y: 44,
     'font-family': 'JetBrains Mono',
-    'font-size': 20,
+    'font-size': 22,
     fill: theme.text,
-    'font-weight': 500,
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
   }, 'Languages');
 
-  // Build grid - fill row by row with language colors
-  let squareIndex = 0;
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, `Top ${langData.length} of ${data.languages.length} • ${total.toLocaleString()} bytes`);
 
-  for (let row = 0; row < gridSize; row++) {
-    for (let col = 0; col < gridSize; col++) {
-      let langIndex = 0;
-      let cumulative = langData[0]?.pct || 0;
-      while (squareIndex >= cumulative && langIndex < langData.length - 1) {
-        langIndex++;
-        cumulative += langData[langIndex]?.pct || 0;
-      }
+  // Language rows
+  const rowH = 38;
+  const startY = 95;
+  const maxBarW = width - padding * 2 - 140;
 
-      const lang = langData[langIndex] || { pct: 0, name: '' };
-      const level = Math.min(4, langIndex);
-      const color = getSquareColor(level);
-
-      const x = startX + col * (squareSize + gap);
-      const y = startY + row * (squareSize + gap);
-      const delay = squareIndex * 0.02;
-
-      inner += el('rect', {
-        x, y,
-        width: squareSize,
-        height: squareSize,
-        fill: color,
-        rx: 2, ry: 2,
-        style: `animation: squarePop 0.2s ease-out ${delay}s both;`,
-      });
-
-      squareIndex++;
-    }
-  }
-
-  // Legend - all languages with icons
-  let legendY = startY + gridHeight + 20;
   langData.forEach((lang, i) => {
-    const legendX = padding;
-    const color = getSquareColor(Math.min(i, 4));
+    const y = startY + i * rowH;
+    const delay = 0.15 + i * 0.06;
+    const langColor = getLanguageColor(lang.name);
+    const barW = (lang.pct / 100) * maxBarW;
+    const iconKey = LANG_ICON_MAP[lang.name.toLowerCase()];
+    let iconPath = null;
+    if (iconKey && INLINE_ICONS[iconKey]) {
+      iconPath = INLINE_ICONS[iconKey];
+    } else if (iconKey) {
+      iconPath = getIconPath(si, iconKey);
+    }
 
-    // Language icon (24x24 viewBox)
-    const iconPath = getIconPath(lang.name);
+    // Row background (hover effect area)
+    inner += el('rect', {
+      x: padding, y: y - 4,
+      width: width - padding * 2, height: rowH - 4,
+      rx: 8, ry: 8,
+      fill: 'transparent',
+      style: `animation: fadeInUp 0.4s ease-out ${delay}s both;`,
+    });
+
+    // Language icon
+    const iconX = padding + 12;
+    const iconY = y + 12;
     if (iconPath) {
-      inner += el('svg', {
-        x: legendX,
-        y: legendY - 14,
-        width: '24',
-        height: '24',
-        viewBox: '0 0 24 24',
+      inner += el('g', {
+        transform: `translate(${iconX}, ${iconY}) scale(0.6)`,
+        style: `animation: scaleIn 0.3s ease-out ${delay + 0.1}s both;`,
       }, el('path', {
         d: iconPath,
-        fill: theme.text,
+        fill: langColor,
       }));
     } else {
-      // Fallback: colored square for languages without icon
-      inner += el('rect', {
-        x: legendX,
-        y: legendY - 10,
-        width: 12,
-        height: 12,
-        fill: color,
-        rx: 2, ry: 2,
+      inner += el('circle', {
+        cx: iconX + 8, cy: iconY + 8, r: 8,
+        fill: langColor,
+        style: `animation: scaleIn 0.3s ease-out ${delay + 0.1}s both;`,
       });
     }
 
+    // Language name
     inner += el('text', {
-      x: legendX + 30,
-      y: legendY,
+      x: padding + 44,
+      y: y + 20,
+      'font-family': 'JetBrains Mono',
+      'font-size': 13,
+      fill: theme.text,
+      'font-weight': 500,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.05}s both;`,
+    }, lang.name);
+
+    // Progress bar background
+    const barX = padding + 140;
+    const barY = y + 4;
+    const barH = 12;
+    inner += el('rect', {
+      x: barX, y: barY,
+      width: maxBarW, height: barH,
+      rx: 6, ry: 6,
+      fill: theme.border,
+      style: `animation: fadeIn 0.4s ease-out ${delay + 0.1}s both;`,
+    });
+
+    // Progress bar foreground
+    inner += el('rect', {
+      x: barX, y: barY,
+      width: 0, height: barH,
+      rx: 6, ry: 6,
+      fill: langColor,
+      style: `animation: progressFill 0.8s ease-out ${delay + 0.2}s both, fadeIn 0.1s ${delay + 0.1}s both;`,
+    });
+
+    // Percentage
+    inner += el('text', {
+      x: width - padding,
+      y: y + 20,
       'font-family': 'JetBrains Mono',
       'font-size': 12,
-      fill: theme.text,
-    }, `${lang.name} ${lang.pct}%`);
-
-    legendY += 20;
+      fill: theme.secondary,
+      'text-anchor': 'end',
+      'font-weight': 600,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15}s both;`,
+    }, `${lang.pct}%`);
   });
 
   // Sample data label
@@ -840,27 +1013,25 @@ export async function languagesCard(data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + squarePopStyles();
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'languages');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = langData.map(l => l.name + ' ' + l.pct).join(' ');
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 6. Streak Card - 1280x420 (full-width)
-// Full-year contribution graph (53 weeks x 7 days)
+// Modern contribution calendar with streak highlights
 // ============================================================
 export function streakCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 1280;
   const height = 420;
   const padding = 40;
-  const getSquareColor = squareScale(themeName);
+  const isDark = themeName === 'dark';
 
   const calendar = data.contributions.calendar;
   const currentStreak = data.contributions.currentStreak.count;
@@ -869,35 +1040,47 @@ export function streakCard(data, config, themeName = 'light') {
 
   const weeks = 53;
   const days = 7;
-  const squareSize = 12;
-  const gap = 2;
-  const startX = padding + 60;
+  const squareSize = 11;
+  const gap = 3;
+  const startX = padding + 80;
   const startY = 60;
 
   let inner = '';
+  inner += getGradients(themeName);
 
   // Header
   inner += el('text', {
     x: padding,
-    y: 40,
+    y: 44,
     'font-family': 'JetBrains Mono',
-    'font-size': 20,
+    'font-size': 22,
     fill: theme.text,
-    'font-weight': 500,
-  }, 'Contributions');
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
+  }, 'Contribution Calendar');
+
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, `${total.toLocaleString()} contributions in the last year`);
 
   // Day labels
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   dayLabels.forEach((label, i) => {
     if (i % 2 === 0) {
       inner += el('text', {
-        x: padding + 10,
+        x: padding + 15,
         y: startY + i * (squareSize + gap) + squareSize / 2 + 4,
         'font-family': 'JetBrains Mono',
         'font-size': 10,
         fill: theme.secondary,
         'text-anchor': 'end',
         'dominant-baseline': 'middle',
+        style: 'animation: fadeIn 0.4s ease-out 0.3s both;',
       }, label);
     }
   });
@@ -911,12 +1094,40 @@ export function streakCard(data, config, themeName = 'light') {
     const x = startX + weekOfMonth * (squareSize + gap);
     inner += el('text', {
       x: x,
-      y: startY - 8,
+      y: startY - 10,
       'font-family': 'JetBrains Mono',
       'font-size': 10,
       fill: theme.secondary,
+      style: 'animation: fadeIn 0.4s ease-out 0.35s both;',
     }, month);
     dayOfYear += daysPerMonth[m];
+  });
+
+  // Legend
+  const legendY = startY + days * (squareSize + gap) + 20;
+  const legendColors = isDark
+    ? ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353']
+    : ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'];
+  const legendLabels = ['No contributions', '1-3', '4-6', '7-9', '10+'];
+
+  legendColors.forEach((color, i) => {
+    const lx = padding + i * 180;
+    inner += el('rect', {
+      x: lx, y: legendY,
+      width: 12, height: 12,
+      rx: 2, ry: 2,
+      fill: color,
+      stroke: theme.border,
+      'stroke-width': 0.5,
+      style: `animation: fadeInUp 0.3s ease-out ${0.4 + i * 0.05}s both;`,
+    });
+    inner += el('text', {
+      x: lx + 20,
+      y: legendY + 9,
+      'font-family': 'JetBrains Mono',
+      'font-size': 11,
+      fill: theme.secondary,
+    }, legendLabels[i]);
   });
 
   // Find streak indices
@@ -933,7 +1144,6 @@ export function streakCard(data, config, themeName = 'light') {
   calendar.forEach((day, idx) => {
     const week = Math.floor(idx / 7);
     const dayOfWeek = idx % 7;
-
     const x = startX + week * (squareSize + gap);
     const y = startY + dayOfWeek * (squareSize + gap);
 
@@ -945,11 +1155,14 @@ export function streakCard(data, config, themeName = 'light') {
     const inCurrentStreak = idx >= streakStartIdx && idx <= streakEndIdx && day.count > 0;
     const inLongestStreak = longestStart >= 0 && idx >= longestStart && idx <= longestEnd && day.count > 0;
 
-    let color = getSquareColor(level);
-    if (inCurrentStreak) color = themeName === 'light' ? '#E1141A' : '#FF5A5E';
-    else if (inLongestStreak) color = themeName === 'light' ? '#F08A80' : '#9A1218';
+    let color = isDark
+      ? ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353'][level]
+      : ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'][level];
 
-    const delay = idx * 0.005;
+    if (inCurrentStreak) color = '#E1141A';
+    else if (inLongestStreak) color = '#FF6B35';
+
+    const delay = idx * 0.003;
 
     inner += el('rect', {
       x, y,
@@ -957,49 +1170,55 @@ export function streakCard(data, config, themeName = 'light') {
       height: squareSize,
       fill: color,
       rx: 2, ry: 2,
-      style: `animation: squarePop 0.15s ease-out ${delay}s both;`,
+      stroke: inCurrentStreak || inLongestStreak ? theme.text : 'none',
+      'stroke-width': inCurrentStreak || inLongestStreak ? 1.5 : 0,
+      style: `animation: scaleIn 0.15s ease-out ${delay}s both;`,
     });
   });
 
   // Stats panel
-  const statsX = startX + weeks * (squareSize + gap) + 40;
+  const statsX = startX + weeks * (squareSize + gap) + 50;
   let statsY = startY + 40;
 
   inner += el('text', {
     x: statsX,
     y: statsY,
     'font-family': 'JetBrains Mono',
-    'font-size': 24,
+    'font-size': 48,
     fill: theme.text,
-    'font-weight': 500,
+    'font-weight': 700,
+    style: 'animation: fadeInUp 0.6s ease-out 0.5s both;',
   }, String(total));
   inner += el('text', {
     x: statsX,
-    y: statsY + 25,
+    y: statsY + 30,
     'font-family': 'JetBrains Mono',
-    'font-size': 12,
+    'font-size': 13,
     fill: theme.secondary,
+    style: 'animation: fadeInUp 0.6s ease-out 0.55s both;',
   }, 'total contributions');
 
-  statsY += 60;
+  statsY += 70;
   inner += el('text', {
     x: statsX,
     y: statsY,
     'font-family': 'JetBrains Mono',
-    'font-size': 14,
+    'font-size': 16,
     fill: theme.text,
-    'font-weight': 500,
-  }, `Current streak: ${currentStreak} days`);
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.6s ease-out 0.6s both;',
+  }, `🔥 Current streak: ${currentStreak} days`);
 
-  statsY += 25;
+  statsY += 35;
   inner += el('text', {
     x: statsX,
     y: statsY,
     'font-family': 'JetBrains Mono',
-    'font-size': 14,
+    'font-size': 16,
     fill: theme.text,
-    'font-weight': 500,
-  }, `Longest streak: ${longestStreak} days`);
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.6s ease-out 0.65s both;',
+  }, `🏆 Longest streak: ${longestStreak} days`);
 
   // Sample data label
   if (data.sample) {
@@ -1010,121 +1229,144 @@ export function streakCard(data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + squarePopStyles();
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'streak');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = `contributions ${total} streak ${currentStreak} longest ${longestStreak}`;
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 7. Projects Card - 630x420 (half-width)
-// Each project is a card with name, description, language, tags
+// Modern project showcase cards
 // ============================================================
 export function projectsCard(index, data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
-  const padding = 20;
+  const padding = 24;
+  const isDark = themeName === 'dark';
 
   const projects = config.projects;
 
   let inner = '';
+  inner += getGradients(themeName);
 
   // Header
   inner += el('text', {
     x: padding,
-    y: 40,
+    y: 44,
     'font-family': 'JetBrains Mono',
-    'font-size': 20,
+    'font-size': 22,
     fill: theme.text,
-    'font-weight': 500,
-  }, 'Projects');
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
+  }, 'Featured Projects');
 
-  // Layout: 2x2 grid
-  const cardW = (width - padding * 3) / 2;
-  const cardH = (height - 80) / 2;
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, `${projects.length} repositories • Click to visit`);
+
+  // 2x2 grid
+  const cardW = (width - padding * 2 - 16) / 2;
+  const cardH = (height - 100 - 16) / 2;
 
   projects.forEach((proj, i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
-    const x = padding + col * (cardW + padding);
-    const y = 60 + row * (cardH + padding);
-    const delay = i * 0.1;
+    const x = padding + col * (cardW + 16);
+    const y = 95 + row * (cardH + 16);
+    const delay = 0.15 + i * 0.1;
+    const langColor = getLanguageColor(proj.language);
 
     // Card background
     inner += el('rect', {
       x, y,
       width: cardW,
       height: cardH,
-      fill: theme.bg,
+      rx: 16, ry: 16,
+      fill: theme.card || theme.bg,
       stroke: theme.border,
       'stroke-width': 1,
-      rx: 8, ry: 8,
-      style: `animation: tileFlip 0.4s ease-out ${delay}s both;`,
+      filter: 'url(#softShadow)',
+      style: `animation: scaleIn 0.4s ease-out ${delay}s both;`,
     });
 
-    let textY = y + 25;
+    // Language color accent top bar
+    inner += el('rect', {
+      x, y,
+      width: cardW,
+      height: 4,
+      rx: 16, ry: 0,
+      fill: langColor,
+      style: `animation: progressFill 0.6s ease-out ${delay + 0.2}s both;`,
+    });
+
+    let textY = y + 30;
 
     // Project name
     inner += el('text', {
-      x: x + 15,
+      x: x + 20,
       y: textY,
       'font-family': 'JetBrains Mono',
-      'font-size': 14,
+      'font-size': 16,
       fill: theme.text,
-      'font-weight': 500,
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.1}s both;`,
+      'font-weight': 600,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.1}s both;`,
     }, proj.name);
-    textY += 22;
+    textY += 28;
 
     // Description (wrapped)
-    const descLines = wrapText(proj.description, cardW - 30, 12);
+    const descLines = wrapText(proj.description, cardW - 40, 12);
     descLines.slice(0, 3).forEach((line, li) => {
       inner += el('text', {
-        x: x + 15,
+        x: x + 20,
         y: textY,
         'font-family': 'JetBrains Mono',
-        'font-size': 11,
+        'font-size': 12,
         fill: theme.secondary,
-        style: `animation: fadeIn 0.3s ease-out ${delay + 0.15 + li * 0.05}s both;`,
+        style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15 + li * 0.05}s both;`,
       }, line);
-      textY += 16;
+      textY += 18;
     });
-    textY += 8;
+    textY += 12;
 
-    // Language dot + name
-    inner += el('circle', {
-      cx: x + 15 + 6,
-      cy: textY - 4,
-      r: 6,
-      fill: getLanguageColor(proj.language),
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.3}s both;`,
-    });
-    inner += el('text', {
-      x: x + 30,
-      y: textY,
-      'font-family': 'JetBrains Mono',
-      'font-size': 11,
-      fill: theme.text,
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.3}s both;`,
-    }, proj.language);
-    textY += 20;
+    // Language badge
+    inner += el('g', {
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.3}s both;`,
+    }, `
+      <circle cx="${x + 20 + 6}" cy="${textY - 4}" r="6" fill="${langColor}" />
+      <text x="${x + 40}" y="${textY + 3}" font-family="JetBrains Mono" font-size="11" fill="${theme.text}" font-weight="500">${proj.language}</text>
+    `);
+    textY += 24;
 
     // Tags
-    const tagsText = proj.tags.join(' · ');
+    const tagsText = proj.tags.slice(0, 3).join(' · ');
     inner += el('text', {
-      x: x + 15,
+      x: x + 20,
       y: textY,
       'font-family': 'JetBrains Mono',
       'font-size': 10,
       fill: theme.secondary,
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.35}s both;`,
+      opacity: 0.8,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.35}s both;`,
     }, tagsText);
+
+    // Link indicator
+    inner += el('g', {
+      transform: `translate(${x + cardW - 50}, ${y + cardH - 40})`,
+      style: `animation: fadeIn 0.4s ease-out ${delay + 0.4}s both; opacity: 0.6;`,
+    }, `
+      <rect x="0" y="0" width="40" height="40" rx="8" fill="${theme.border}" />
+      <path d="M10 20 L18 28 L30 12" stroke="${theme.text}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    `);
   });
 
   // Sample data label
@@ -1136,37 +1378,13 @@ export function projectsCard(index, data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + `
-<style>
-@keyframes tileFlip {
-  0% { opacity: 0; transform: rotateY(90deg); transform-origin: center; }
-  100% { opacity: 1; transform: rotateY(0deg); }
-}
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-</style>
-`;
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'projects');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = projects.map(p => p.name + ' ' + p.language).join(' ');
   return embedFont(svg, subsetText, theme);
-}
-
-function getLanguageColor(lang) {
-  const colors = {
-    'Python': '#3776AB', 'JavaScript': '#F7DF1E', 'TypeScript': '#3178C6',
-    'Java': '#ED8B00', 'Rust': '#DEA584', 'C++': '#00599C',
-    'C#': '#239120', 'HTML': '#E34F26', 'CSS': '#1572B6',
-    'Go': '#00ADD8', 'Ruby': '#CC342D', 'PHP': '#777BB4',
-    'Swift': '#FA7343', 'Kotlin': '#7F52FF', 'Dart': '#0175C2',
-  };
-  return colors[lang] || '#888888';
 }
 
 function wrapText(text, maxWidth, fontSize) {
@@ -1190,73 +1408,127 @@ function wrapText(text, maxWidth, fontSize) {
 
 // ============================================================
 // 8. Links Card - 630x420 (half-width)
-// 4 buttons with logos
+// Modern social links with platform icons
 // ============================================================
 export function linksCard(index, data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
-  const padding = 30;
+  const padding = 24;
+  const isDark = themeName === 'dark';
 
   const links = config.links;
 
   let inner = '';
+  inner += getGradients(themeName);
 
   // Header
   inner += el('text', {
     x: padding,
-    y: 40,
+    y: 44,
     'font-family': 'JetBrains Mono',
-    'font-size': 20,
+    'font-size': 22,
     fill: theme.text,
-    'font-weight': 500,
-  }, 'Links');
+    'font-weight': 600,
+    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
+  }, 'Connect');
 
-  const btnWidth = width - padding * 2;
-  const btnHeight = 60;
-  const gap = 20;
-  const startY = 70;
+  inner += el('text', {
+    x: padding,
+    y: 70,
+    'font-family': 'JetBrains Mono',
+    'font-size': 12,
+    fill: theme.secondary,
+    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
+  }, `${links.length} platforms • Open to collaboration`);
+
+  // Platform colors and icons (inline SVG paths for common platforms)
+  const platformData = {
+    'Instagram': { color: '#E1306C', icon: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z' },
+    'GitHub': { color: '#24292E', icon: 'M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z' },
+    'LinkedIn': { color: '#0077B5', icon: 'M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z' },
+    'Email': { color: '#EA4335', icon: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z' },
+  };
+
+  const btnW = width - padding * 2;
+  const btnH = 64;
+  const gap = 16;
+  const startY = 95;
 
   links.forEach((link, i) => {
-    const y = startY + i * (btnHeight + gap);
-    const delay = i * 0.1;
+    const y = startY + i * (btnH + gap);
+    const delay = 0.15 + i * 0.08;
+    const platform = platformData[link.label] || { color: theme.text, icon: '' };
+    const cleanUrl = link.url.replace(/^https?:\/\//, '').replace(/^mailto:/, '');
 
     // Button background
     inner += el('rect', {
       x: padding, y,
-      width: btnWidth,
-      height: btnHeight,
-      fill: theme.bg,
+      width: btnW, height: btnH,
+      rx: 16, ry: 16,
+      fill: theme.card || theme.bg,
       stroke: theme.border,
       'stroke-width': 1,
-      rx: 8, ry: 8,
-      style: `animation: tileFlip 0.4s ease-out ${delay}s both;`,
+      filter: 'url(#softShadow)',
+      style: `animation: scaleIn 0.4s ease-out ${delay}s both;`,
     });
+
+    // Platform color accent left bar
+    inner += el('rect', {
+      x: padding, y,
+      width: 5, height: btnH,
+      rx: 16, ry: 0,
+      fill: platform.color,
+      style: `animation: progressFill 0.5s ease-out ${delay + 0.1}s both;`,
+    });
+
+    // Platform icon
+    if (platform.icon) {
+      inner += el('path', {
+        d: platform.icon,
+        fill: platform.color,
+        transform: `translate(${padding + 20}, ${y + 16}) scale(0.5)`,
+        style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15}s both;`,
+      });
+    }
 
     // Label
     inner += el('text', {
-      x: padding + 60,
-      y: y + btnHeight / 2 + 5,
+      x: padding + 55,
+      y: y + btnH / 2 + 5,
       'font-family': 'JetBrains Mono',
-      'font-size': 16,
+      'font-size': 18,
       fill: theme.text,
       'dominant-baseline': 'middle',
-      'font-weight': 500,
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.1}s both;`,
+      'font-weight': 600,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.1}s both;`,
     }, link.label);
 
     // URL
     inner += el('text', {
-      x: width - padding - 10,
-      y: y + btnHeight / 2 + 5,
+      x: width - padding - 20,
+      y: y + btnH / 2 + 5,
       'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      'font-size': 12,
       fill: theme.secondary,
       'text-anchor': 'end',
       'dominant-baseline': 'middle',
-      opacity: 0.6,
-      style: `animation: fadeIn 0.3s ease-out ${delay + 0.15}s both;`,
-    }, link.url.replace(/^https?:\/\//, '').replace(/^mailto:/, ''));
+      opacity: 0.7,
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.2}s both;`,
+    }, cleanUrl);
+
+    // Arrow indicator
+    inner += el('path', {
+      d: 'M0 0 L8 10 L0 20',
+      stroke: theme.secondary,
+      'stroke-width': 2,
+      fill: 'none',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      transform: `translate(${width - padding - 55}, ${y + btnH / 2 - 10})`,
+      opacity: 0.5,
+      style: `animation: fadeIn 0.4s ease-out ${delay + 0.25}s both;`,
+    });
   });
 
   // Sample data label
@@ -1268,74 +1540,74 @@ export function linksCard(index, data, config, themeName = 'light') {
       'font-size': 11,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + `
-<style>
-@keyframes tileFlip {
-  0% { opacity: 0; transform: rotateY(90deg); transform-origin: center; }
-  100% { opacity: 1; transform: rotateY(0deg); }
-}
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-</style>
-`;
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'links');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = links.map(l => l.label + ' ' + l.url).join(' ');
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 9. Footer Card - 1280x120
-// "git push origin main" bar filling up
+// Modern footer with animated git command
 // ============================================================
 export function footerCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 1280;
   const height = 120;
-  const getSquareColor = squareScale(themeName);
-
-  const squareSize = 16;
-  const gap = 2;
-  const cols = Math.floor(width / (squareSize + gap));
-  const rows = 2;
-  const startX = (width - cols * (squareSize + gap)) / 2;
-  const startY = (height - rows * (squareSize + gap)) / 2;
+  const isDark = themeName === 'dark';
 
   let inner = '';
+  inner += getGradients(themeName);
 
-  // "git push origin main" in 5x7 font
+  // Centered git command
   const cmd = 'git push origin main';
-  const cmdWidth = cmd.length * 6 * 5;
-  const cmdX = (width - cmdWidth) / 2;
-  const cmdY = height / 2 - 20;
-  inner += renderText5x7(cmd, cmdX, cmdY, 5, theme.text, 0, themeName);
+  const cmdX = width / 2;
+  const cmdY = height / 2 - 8;
 
-  // "Everything up-to-date" below
-  const msg = 'Everything up-to-date';
-  const msgWidth = msg.length * 6 * 3;
-  const msgX = (width - msgWidth) / 2;
-  const msgY = height / 2 + 30;
-  inner += renderText5x7(msg, msgX, msgY, 3, theme.secondary, 0, themeName);
+  // Animated typing effect
+  inner += el('text', {
+    x: cmdX,
+    y: cmdY,
+    'font-family': 'JetBrains Mono',
+    'font-size': 28,
+    fill: theme.text,
+    'text-anchor': 'middle',
+    'dominant-baseline': 'middle',
+    'font-weight': 500,
+    style: 'animation: fadeInUp 0.6s ease-out 0.2s both;',
+  }, cmd);
 
-  // Progress bar squares along bottom
-  for (let col = 0; col < cols; col++) {
-    const level = col % 5;
-    const color = getSquareColor(level);
-    inner += el('rect', {
-      x: startX + col * (squareSize + gap),
-      y: startY + rows * (squareSize + gap) + 10,
-      width: squareSize,
-      height: squareSize,
-      fill: color,
+  // Status message
+  inner += el('text', {
+    x: cmdX,
+    y: cmdY + 40,
+    'font-family': 'JetBrains Mono',
+    'font-size': 14,
+    fill: '#28CA42',
+    'text-anchor': 'middle',
+    'font-weight': 500,
+    style: 'animation: fadeInUp 0.6s ease-out 0.6s both;',
+  }, 'Everything up-to-date');
+
+  // Animated progress dots
+  const dotCount = 12;
+  const dotSize = 6;
+  const dotGap = 12;
+  const totalW = dotCount * (dotSize + dotGap) - dotGap;
+  const startX = (width - totalW) / 2;
+  const dotY = height - 20;
+
+  for (let i = 0; i < dotCount; i++) {
+    const x = startX + i * (dotSize + dotGap);
+    const delay = i * 0.1;
+    inner += el('circle', {
+      cx: x, cy: dotY, r: dotSize,
+      fill: theme.text,
       opacity: 0.3,
-      rx: 2, ry: 2,
-      style: `animation: squarePop 0.15s ease-out ${col * 0.02}s both;`,
+      style: `animation: scaleIn 0.3s ease-out ${delay}s both, pulse 2s ease-in-out ${delay + 1}s infinite;`,
     });
   }
 
@@ -1348,20 +1620,18 @@ export function footerCard(data, config, themeName = 'light') {
       'font-size': 10,
       fill: theme.secondary,
       'text-anchor': 'end',
-      opacity: 0.7,
+      opacity: 0.6,
     }, 'Sample data');
   }
 
-  const animStyles = loopStyles() + squarePopStyles();
-
-  const svg = cardShell(width, height, theme, inner + animStyles);
-  const subsetText = getSubsetText(config, data, 'footer');
+  const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
+  const subsetText = cmd + ' Everything up-to-date';
   return embedFont(svg, subsetText, theme);
 }
 
 // ============================================================
 // 10. Divider Card - 1280x60
-// Simple dashed line with ALL CAPS text
+// Clean section divider
 // ============================================================
 export function dividerCard(text, data, config, themeName = 'light') {
   const theme = themes[themeName];
@@ -1369,7 +1639,10 @@ export function dividerCard(text, data, config, themeName = 'light') {
   const height = 60;
   const padding = 40;
 
-  const inner = el('g', {},
+  let inner = '';
+  inner += getGradients(themeName);
+
+  inner += el('g', {},
     el('line', {
       x1: padding,
       y1: height / 2,
@@ -1377,27 +1650,28 @@ export function dividerCard(text, data, config, themeName = 'light') {
       y2: height / 2,
       stroke: theme.border,
       'stroke-width': 1,
-      'stroke-dasharray': '4,4',
+      'stroke-dasharray': '8,4',
     }),
     el('rect', {
-      x: width / 2 - 80,
-      y: height / 2 - 15,
-      width: 160,
-      height: 30,
-      fill: theme.bg,
+      x: width / 2 - 100,
+      y: height / 2 - 18,
+      width: 200,
+      height: 36,
+      rx: 8, ry: 8,
+      fill: theme.card || theme.bg,
     }),
     el('text', {
       x: width / 2,
       y: height / 2 + 5,
       'font-family': 'JetBrains Mono',
-      'font-size': 14,
+      'font-size': 13,
       fill: theme.secondary,
       'text-anchor': 'middle',
       'font-weight': 600,
     }, text.toUpperCase())
   );
 
-  return cardShell(width, height, theme, inner);
+  return cardShell(width, height, theme, inner + cardAnimationStyles());
 }
 
 // ============================================================
