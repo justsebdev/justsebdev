@@ -92,7 +92,7 @@ const subsetCache = new Map();
 
 // Embed a subset of JetBrains Mono font into an SVG.
 // subset-text: the characters needed for this card's content.
-// Returns the SVG string with @font-face containing base64-woff2.
+// Returns the SVG string with @font-face containing base64-woff2 inside a <style> element.
 export async function embedFont(svgString, subsetText, theme) {
   // Check cache first
   const cacheKey = subsetText;
@@ -106,7 +106,7 @@ export async function embedFont(svgString, subsetText, theme) {
   font-display: swap;
   src: url(data:application/font/woff2;base64,${cached}) format('woff2');
 }`;
-    return fontFace + svgString;
+    return injectFontFace(svgString, fontFace);
   }
 
   // Load subset-font and fontverter
@@ -139,7 +139,18 @@ export async function embedFont(svgString, subsetText, theme) {
   src: url(data:application/font/woff2;base64,${subsetBase64}) format('woff2');
 }`;
 
-  return fontFace + svgString;
+  return injectFontFace(svgString, fontFace);
+}
+
+// Inject @font-face CSS into SVG's <style> element (or create one)
+function injectFontFace(svgString, fontFaceCss) {
+  const styleElement = `<style>${fontFaceCss}</style>`;
+  // Insert after opening <svg> tag (before any other content)
+  const svgOpenEnd = svgString.indexOf('>');
+  if (svgOpenEnd === -1) {
+    return styleElement + svgString; // fallback
+  }
+  return svgString.slice(0, svgOpenEnd + 1) + styleElement + svgString.slice(svgOpenEnd + 1);
 }
 
 // Create a card shell: background rect, border rect, and content.
