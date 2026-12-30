@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <!-- Background -->
+  <rect width="1280" height="420" fill="#140A0B"/>
+
+  <!-- Border -->
+  <rect x="0" y="0" width="1280" height="420" fill="none" stroke="#2E1A1C" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="60" font-family="JetBrains Mono" font-size="24" fill="#FBF3EC" font-weight="500">ABOUT</text>
+
+  <!-- About content area -->
+  <rect x="40" y="90" width="560" height="280" fill="#1F1213" rx="8" stroke="#2E1A1C" stroke-width="1"/>
+
+  <!-- Text content -->
+  <text x="60" y="120" font-family="JetBrains Mono" font-size="16" fill="#FBF3EC">Full stack developer who develops systems,</text>
+  <text x="60" y="145" font-family="JetBrains Mono" font-size="16" fill="#FBF3EC">web apps, and more.</text>
+
+  <text x="60" y="180" font-family="JetBrains Mono" font-size="14" fill="#A98F8B">* HEAD -> main</text>
+  <text x="60" y="210" font-family="JetBrains Mono" font-size="14" fill="#A98F8B">Refactoring Old Projects, and building new apps</text>
+  <text x="60" y="240" font-family="JetBrains Mono" font-size="14" fill="#A98F8B">Rust and React and TypeScript</text>
+  <text x="60" y="270" font-family="JetBrains Mono" font-size="14" fill="#A98F8B">SHS 2023</text>
+
+  <!-- Git-style bullet points -->
+  <text x="60" y="305" font-family="JetBrains Mono" font-size="14" fill="#A98F8B">commit abc1234 HEAD -> main</text>
+
+  <!-- Avatar placeholder -->
+  <circle cx="920" cy="150" r="50" fill="#24100F" stroke="#A98F8B" stroke-width="2"/>
+  <path d="M890 150 Q890 125 915 125 Q940 125 940 150 L940 185 Q940 210 915 210 Q890 210 890 185 Z" fill="#5A0D12"/>
+  <ellipse cx="915" cy="160" rx="15" ry="18" fill="#24100F"/>
+  <circle cx="910" cy="155" r="3" fill="#FF5A5E"/>
+  <circle cx="920" cy="155" r="3" fill="#FF5A5E"/>
+  <circle cx="910" cy="155" r="1.5" fill="#FBF3EC"/>
+  <circle cx="920" cy="155" r="1.5" fill="#FBF3EC"/>
+
+  <!-- Sample data label -->
+  <text x="1260" y="390" font-family="JetBrains Mono" font-size="12" fill="#A98F8B" text-anchor="end" opacity="0.7">SAMPLE DATA</text>
+</svg>

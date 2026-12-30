@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <!-- Background -->
+  <rect width="1280" height="420" fill="#FBF3EC"/>
+
+  <!-- Border -->
+  <rect x="0" y="0" width="1280" height="420" fill="none" stroke="#EAD3CC" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="60" font-family="JetBrains Mono" font-size="24" fill="#1E0B0C" font-weight="500">PROJECTS</text>
+
+  <!-- Project 1: Alien-Run -->
+  <rect x="40" y="90" width="560" height="120" fill="#FFF8F0" rx="8" stroke="#EAD3CC" stroke-width="1"/>
+  <text x="60" y="120" font-family="JetBrains Mono" font-size="16" fill="#140A0B" font-weight="500">ALIEN-RUN</text>
+  <text x="60" y="150" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">First-year activity game: pilot a runner dodging alien obstacles.</text>
+  <text x="60" y="175" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Language: Python · Tags: python, pygame, game</text>
+
+  <!-- Project 2: server_LMS -->
+  <rect x="40" y="220" width="560" height="120" fill="#FFF8F0" rx="8" stroke="#EAD3CC" stroke-width="1"/>
+  <text x="60" y="250" font-family="JetBrains Mono" font-size="16" fill="#140A0B" font-weight="500">SERVER_LMS</text>
+  <text x="60" y="280" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Server-side learning management system for course tracking.</text>
+  <text x="60" y="305" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Language: JavaScript · Tags: node, backend, lms</text>
+
+  <!-- Project 3: ICT_RWSWEBSITE -->
+  <rect x="680" y="90" width="560" height="120" fill="#FFF8F0" rx="8" stroke="#EAD3CC" stroke-width="1"/>
+  <text x="700" y="120" font-family="JetBrains Mono" font-size="16" fill="#140A0B" font-weight="500">ICT_RWSWEBSITE</text>
+  <text x="700" y="150" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Magazine overview site for the ICT radio and web station.</text>
+  <text x="700" y="175" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Language: CSS · Tags: web, magazine, css</text>
+
+  <!-- Project 4: Cafe_Website -->
+  <rect x="680" y="220" width="560" height="120" fill="#FFF8F0" rx="8" stroke="#EAD3CC" stroke-width="1"/>
+  <text x="700" y="250" font-family="JetBrains Mono" font-size="16" fill="#140A0B" font-weight="500">CAFE_WEBSITE</text>
+  <text x="700" y="280" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Landing page for a neighborhood cafe menu and reservations.</text>
+  <text x="700" y="305" font-family="JetBrains Mono" font-size="14" fill="#7A5E5A">Language: HTML · Tags: html, landing, design</text>
+
+  <!-- Sample data label -->
+  <text x="1260" y="390" font-family="JetBrains Mono" font-size="12" fill="#7A5E5A" text-anchor="end" opacity="0.7">SAMPLE DATA</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <!-- Background -->
+  <rect width="1280" height="420" fill="#140A0B"/>
+
+  <!-- Border -->
+  <rect x="0" y="0" width="1280" height="420" fill="none" stroke="#2E1A1C" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="40" y="60" font-family="JetBrains Mono" font-size="24" fill="#FBF3EC" font-weight="500">STATS</text>
+
+  <!-- Stats grid -->
+  <text x="60" y="110" font-family="JetBrains Mono" font-size="16" fill="#A98F8B">COMMITS: 350</text>
+  <text x="60" y="145" font-family="JetBrains Mono" font-size="16" fill="#A98F8B">PULL REQUESTS: 25</text>
+  <text x="60" y="180" font-family="JetBrains Mono" font-size="16" fill="#A98F8B">ISSUES: 17</text>
+  <text x="60" y="215" font-family="JetBrains Mono" font-size="16" fill="#A98F8B">STARS: 34</text>
+  <text x="60" y="250" font-family="JetBrains Mono" font-size="16" fill="#A98F8B">REPOS: 9</text>
+
+  <!-- Tower visualizations -->
+  <rect x="250" y="120" width="40" height="60" fill="#24100F"/>
+  <rect x="250" y="80" width="40" height="40" fill="#24100F"/>
+  <rect x="250" y="40" width="40" height="40" fill="#24100F"/>
+
+  <rect x="350" y="120" width="40" height="50" fill="#5A0D12"/>
+  <rect x="350" y="70" width="40" height="50" fill="#5A0D12"/>
+
+  <rect x="450" y="120" width="40" height="70" fill="#9A1218"/>
+  <rect x="450" y="50" width="40" height="20" fill="#9A1218"/>
+
+  <rect x="550" y="120" width="40" height="80" fill="#FF5A5E"/>
+
+  <rect x="650" y="120" width="40" height="55" fill="#5A0D12"/>
+  <rect x="650" y="65" width="40" height="30" fill="#5A0D12"/>
+
+  <!-- Stats labels -->
+  <text x="250" y="210" font-family="JetBrains Mono" font-size="12" fill="#A98F8B">COMMITS</text>
+  <text x="350" y="210" font-family="JetBrains Mono" font-size="12" fill="#A98F8B">PRs</text>
+  <text x="450" y="210" font-family="JetBrains Mono" font-size="12" fill="#A98F8B">ISSUES</text>
+  <text x="550" y="210" font-family="JetBrains Mono" font-size="12" fill="#A98F8B">STARS</text>
+  <text x="650" y="210" font-family="JetBrains Mono" font-size="12" fill="#A98F8B">REPOS</text>
+
+  <!-- Git graph section -->
+  <rect x="700" y="80" width="500" height="250" fill="#1F1213" rx="8" stroke="#2E1A1C" stroke-width="1"/>
+  <text x="720" y="110" font-family="JetBrains Mono" font-size="14" fill="#FBF3EC">CONTRIBUTION GRAPH</text>
+
+  <!-- Sample squares representing contributions -->
+  <rect x="740" y="130" width="12" height="12" fill="#24100F"/>
+  <rect x="760" y="130" width="12" height="12" fill="#24100F"/>
+  <rect x="780" y="130" width="12" height="12" fill="#5A0D12"/>
+  <rect x="800" y="130" width="12" height="12" fill="#9A1218"/>
+  <rect x="820" y="130" width="12" height="12" fill="#FF5A5E"/>
+  <rect x="840" y="130" width="12" height="12" fill="#24100F"/>
+  <rect x="860" y="130" width="12" height="12" fill="#5A0D12"/>
+
+  <!-- Sample data label -->
+  <text x="1260" y="390" font-family="JetBrains Mono" font-size="12" fill="#A98F8B" text-anchor="end" opacity="0.7">SAMPLE DATA</text>
+</svg>
