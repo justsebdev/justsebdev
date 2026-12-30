@@ -85,6 +85,7 @@ test.describe('Card module functions', () => {
     assert.ok(svg.includes('stroke="url(#accentGradient)"'), 'Avatar has the animated accent ring');
     assert.ok(svg.includes('href="data:image/png;base64,'), 'Header embeds the profile avatar image');
     assert.ok(svg.includes('clip-path="url(#avatarClip)"'), 'Avatar is cropped to a circle');
+    assert.ok(svg.includes('ringReveal 1.15s'), 'Avatar ring draws in visibly on first load');
   });
 
   test('headerCard: contains role and location', async () => {
@@ -278,6 +279,25 @@ test.describe('Card module functions', () => {
     assert.ok(svg.includes('width="630"') || svg.includes('630') || svg.includes('%'), 'Links card has appropriate width');
   });
 
+  test('contactCard: shows the requested email, GitHub, and LinkedIn as distinct cards', async () => {
+    assert.deepEqual(config.links.map(link => [link.label, link.value, link.url]), [
+      ['Email', 'pitchanliam@gmail.com', 'mailto:pitchanliam@gmail.com'],
+      ['GitHub', 'github.com/justsebdev', 'https://github.com/justsebdev'],
+      ['LinkedIn', 'Liam Pitchan', 'https://ph.linkedin.com/in/liam-pitchan-141092366'],
+    ]);
+
+    for (const [index, link] of config.links.entries()) {
+      const svg = await renderModule.contactCard(index, data, config, 'light');
+      assert.ok(svg.includes(link.value), `${link.label} card shows its public contact value`);
+      assert.ok(svg.includes('CONTACT /'), 'Contact card has a numbered label');
+      assert.ok(svg.includes('VIEW ') || svg.includes('SEND '), 'Contact card has a clear action');
+      assert.ok(svg.includes('width="630"'), 'Contact card stays readable at profile content width');
+      assert.ok(!svg.includes('Sample data'), 'Contact details are not marked as sample data');
+      assert.ok(!/href\s*=\s*["'][^"']*https?:\/\//i.test(svg), 'Contact links are applied by the README, not the SVG');
+    }
+    assert.throws(() => renderModule.contactCard(config.links.length, data, config, 'light'), RangeError);
+  });
+
   test('footerCard: contains git command and completion message', async () => {
     const svg = await renderModule.footerCard(data, config, 'light');
     const svgStr = typeof svg === 'string' ? svg : svg.toString();
@@ -336,6 +356,10 @@ test.describe('main() function', () => {
     for (const [index] of config.projects.entries()) {
       assert.ok(fs.existsSync(join(CARDS_DIR, `project-${index}-light.svg`)), `project-${index}-light.svg created`);
       assert.ok(fs.existsSync(join(CARDS_DIR, `project-${index}-dark.svg`)), `project-${index}-dark.svg created`);
+    }
+    for (const [index] of config.links.entries()) {
+      assert.ok(fs.existsSync(join(CARDS_DIR, `contact-${index}-light.svg`)), `contact-${index}-light.svg created`);
+      assert.ok(fs.existsSync(join(CARDS_DIR, `contact-${index}-dark.svg`)), `contact-${index}-dark.svg created`);
     }
   });
 

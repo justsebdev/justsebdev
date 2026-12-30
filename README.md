@@ -17,7 +17,7 @@
   <a href="#languages">Languages</a> ·
   <a href="#projects">Projects</a> ·
   <a href="#github-activity">GitHub activity</a> ·
-  <a href="#connect">Connect</a>
+  <a href="#contact">Contact</a>
 </p>
 
 ## About
@@ -132,13 +132,31 @@
   </p>
 </details>
 
-## Connect
+## Contact
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-dark.svg" />
-    <img src="./profile/cards/links-light.svg" alt="Social links" width="630" />
-  </picture>
+<p>
+  <a href="mailto:pitchanliam@gmail.com" title="Email Liam">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/contact-0-dark.svg" />
+      <img src="./profile/cards/contact-0-light.svg" alt="Email: pitchanliam@gmail.com" width="100%" />
+    </picture>
+  </a>
+</p>
+<p>
+  <a href="https://github.com/justsebdev" title="Open justsebdev on GitHub">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/contact-1-dark.svg" />
+      <img src="./profile/cards/contact-1-light.svg" alt="GitHub: justsebdev" width="100%" />
+    </picture>
+  </a>
+</p>
+<p>
+  <a href="https://ph.linkedin.com/in/liam-pitchan-141092366" title="Open Liam Pitchan on LinkedIn">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/contact-2-dark.svg" />
+      <img src="./profile/cards/contact-2-light.svg" alt="LinkedIn: Liam Pitchan" width="100%" />
+    </picture>
+  </a>
 </p>
 
 <p align="center">

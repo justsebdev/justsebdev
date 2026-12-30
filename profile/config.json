@@ -56,24 +56,23 @@
     }
   ],
   "links": [
-    { "label": "Instagram", "url": "https://www.instagram.com/justsebdev/" },
-    { "label": "GitHub", "url": "https://github.com/justsebdev" },
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/justsebdev" },
-    { "label": "Email", "url": "mailto:sebastian@justsebdev.dev" }
+    { "label": "Email", "value": "pitchanliam@gmail.com", "url": "mailto:pitchanliam@gmail.com" },
+    { "label": "GitHub", "value": "github.com/justsebdev", "url": "https://github.com/justsebdev" },
+    { "label": "LinkedIn", "value": "Liam Pitchan", "url": "https://ph.linkedin.com/in/liam-pitchan-141092366" }
   ],
   "colors": {
     "light": {
-      "card": "#F7F9FC",
-      "border": "#D9E2F0",
-      "text": "#172033",
-      "secondary": "#64748B",
+      "card": "#FBFDFF",
+      "border": "#D8E3ED",
+      "text": "#122337",
+      "secondary": "#60758A",
       "squares": ["#EBEDF0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"]
     },
     "dark": {
-      "card": "#0B1020",
-      "border": "#24304A",
-      "text": "#E6EDF7",
-      "secondary": "#9AAAC4",
+      "card": "#0B1C2D",
+      "border": "#20384B",
+      "text": "#EAF6FF",
+      "secondary": "#98B2C2",
       "squares": ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"]
     }
   }
