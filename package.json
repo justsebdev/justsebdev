@@ -8,7 +8,7 @@
     "fetch": "node profile/fetch.mjs",
     "render": "node profile/render.mjs",
     "preview": "node preview/serve.mjs",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "6.0.1",
