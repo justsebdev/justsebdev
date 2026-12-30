@@ -22,18 +22,18 @@ const fullFontBase64 = Buffer.from(readFileSync(JETBRAINS_WOFF2_PATH)).toString(
 // Available theme objects (light/dark), plus square colors
 export const themes = {
   light: {
-    bg: '#FFF7ED',
-    border: '#FED8B1',
-    text: '#1E1915',
-    secondary: '#8A7F6D',
-    squares: ['#FEF3C7', '#FDE68A', '#FCD34D', '#FBBF24', '#F59E0B'],
+    bg: '#FBF3EC',
+    border: '#EAD3CC',
+    text: '#1E0B0C',
+    secondary: '#7A5E5A',
+    squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
   },
   dark: {
-    bg: '#111827',
-    border: '#374151',
-    text: '#F3F4F6',
-    secondary: '#9CA3AF',
-    squares: ['#1F2937', '#374151', '#4B5563', '#6B7280', '#9CA3AF'],
+    bg: '#140A0B',
+    border: '#2E1A1C',
+    text: '#FBF3EC',
+    secondary: '#A98F8B',
+    squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
   },
 };
 
@@ -66,22 +66,20 @@ export function squareScale(theme) {
 }
 
 // Generate the CSS keyframes for the 12-second loop animation.
-// Timeline: hold 0-4s → clear 4-5s → build 5-8s → hold 8-12s
+// Timeline: build (0-2s) → hold (2-10s) → clear (10-11s) → build (11-13s) → hold (13-12s/next loop)
 export function loopStyles() {
   return `
 <style>
 @keyframes cardBuild {
-  0%   { opacity: 1; }
-  33%  { opacity: 1; }
-  42%  { opacity: 0; }
-  50%  { opacity: 0; }
-  58%  { opacity: 1; }
-  66%  { opacity: 1; }
-  100% { opacity: 1; }
+  0%   { opacity: 0; }
+  17%  { opacity: 1; }
+  83%  { opacity: 1; }
+  92%  { opacity: 0; }
+  100% { opacity: 0; }
 }
 svg { animation: cardBuild 12s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  svg { animation: none; }
+  svg { animation: none; opacity: 1; }
 }
 </style>
 `;
