@@ -22,18 +22,18 @@ const fullFontBase64 = Buffer.from(readFileSync(JETBRAINS_WOFF2_PATH)).toString(
 // Available theme objects (light/dark), plus square colors
 export const themes = {
   light: {
-    bg: '#FBF3EC',
-    border: '#EAD3CC',
-    text: '#1E0B0C',
-    secondary: '#7A5E5A',
-    squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    bg: '#FAFAF5',
+    border: '#E5DED6',
+    text: '#2D2A26',
+    secondary: '#6B645C',
+    squares: ['#F0EFE8', '#E8E5DB', '#DED9D0', '#C8C2B4', '#A59F8F'],
   },
   dark: {
-    bg: '#140A0B',
-    border: '#2E1A1C',
-    text: '#FBF3EC',
-    secondary: '#A98F8B',
-    squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    bg: '#14100F',
+    border: '#2D2620',
+    text: '#F5F1E8',
+    secondary: '#CDC8BB',
+    squares: ['#1E1914', '#2D2620', '#3D362D', '#4D463D', '#5D564D'],
   },
 };
 
