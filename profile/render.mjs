@@ -65,6 +65,7 @@ function getLanguageColor(lang) {
 // ============================================================
 const INLINE_ICONS = {
   SI_JAVA: 'M12 2C6.48 2 2 6.48 2 12c0 4.48 2.94 8.24 6.91 9.48L13 15v-3h4v-3h-4V6h3V2H12zm0 18c-3.97 0-7.33-2.52-8.91-6.49L6.1 19.86C6.74 21.24 9.6 23 12 23s15.26-1.76 15.9-3.14L20.91 14.51C19.93 17.48 16.66 20 12 20z',
+  SI_DOTNET: 'M24 8.77h-2.468v7.565h-1.425V8.77h-2.462V7.53H24zm-6.852 7.565h-4.821V7.53h4.63v1.24h-3.205v2.494h2.953v1.234h-2.953v2.604h3.396zm-6.708 0H8.882L4.78 9.863a2.896 2.896 0 0 1-.258-.51h-.036c.032.189.048.592.048 1.21v5.772H3.157V7.53h1.659l3.965 6.32c.167.261.275.442.323.54h.024c-.04-.233-.06-.629-.06-1.185V7.529h1.372zm-8.703-.693a.868.829 0 0 1-.869.829.868.829 0 0 1-.868-.83.868.829 0 0 1 .868-.828.868.829 0 0 1 .869.829Z',
 };
 
 // ============================================================
@@ -560,13 +561,13 @@ export async function stackCard(data, config, themeName = 'light') {
   const si = simpleIcons || {};
 
   const ICON_MAP = {
-    'html5': 'siHtml5', 'css': 'siCss3', 'css3': 'siCss3',
+    'html5': 'siHtml5', 'html': 'siHtml5', 'css': 'siCss3', 'css3': 'siCss3',
     'javascript': 'siJavascript', 'react': 'siReact',
     'tailwindcss': 'siTailwindcss', 'tailwind': 'siTailwindcss',
     'python': 'siPython', 'java': 'SI_JAVA', 'sql': 'siMysql',
     'typescript': 'siTypescript', 'rust': 'siRust',
     'cplusplus': 'siCplusplus', 'c++': 'siCplusplus',
-    'csharp': 'siCsharp', 'c#': 'siCsharp', 'dotnet': 'siDotnet',
+    'csharp': 'siDotnet', 'c#': 'siDotnet', 'dotnet': 'siDotnet',
   };
 
   let inner = '';
@@ -887,7 +888,7 @@ export async function languagesCard(data, config, themeName = 'light') {
     'cplusplus': 'siCplusplus', 'c++': 'siCplusplus', 'c': 'siC',
     'css': 'siCss3', 'css3': 'siCss3', 'html': 'siHtml5', 'html5': 'siHtml5',
     'sql': 'siMysql', 'mysql': 'siMysql', 'go': 'siGolang',
-    'csharp': 'siCsharp', 'c#': 'siCsharp', 'dotnet': 'siDotnet',
+    'csharp': 'siDotnet', 'c#': 'siDotnet', 'dotnet': 'siDotnet',
   };
 
   let inner = '';
