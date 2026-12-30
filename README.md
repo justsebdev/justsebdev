@@ -1,38 +1,57 @@
-![Pixel Studio developer room for Sebastian](./profile/pixel-studio/room-light.svg)
-
-The window shows the weather in Manila right now. The monitor scrolls my latest commits; the shelf holds a book for each language I write.
-
-[Portfolio](https://justsebdev.dev) · [GitHub](https://github.com/justsebdev)
-
-<p>
-  <img src="./profile/pixel-studio/about-light.svg" width="76%" alt="About SEB" />
-  <a href="https://github.com/justsebdev"><img src="https://avatars.githubusercontent.com/u/justsebdev" width="17.5%" alt="SEB" /></a>
+<!-- GitHub Profile - Modern Design -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg" />
+    <img src="./profile/cards/header-light.svg" alt="SEB - Full Stack Developer" width="1280" />
+  </picture>
 </p>
 
-![GitHub statistics for justsebdev](./profile/pixel-studio/stats-light.svg)
-
-![Tech stack and languages for justsebdev](./profile/pixel-studio/stack-light.svg)
-
-## > PROJECTS
-
-
-
-<p>
-  <a href="https://github.com/justsebdev/Alien-Run"><img src="./profile/pixel-studio/projects-light.svg" width="48.5%" alt="Alien-Run" /></a>
-  <a href="https://github.com/justsebdev/server_LMS"><img src="./profile/pixel-studio/projects-light.svg" width="48.5%" alt="server_LMS" /></a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg" />
+    <img src="./profile/cards/about-light.svg" alt="About Me" width="1280" />
+  </picture>
 </p>
 
-<p>
-  <a href="https://github.com/justsebdev/ICT_RWSWEBSITE"><img src="./profile/pixel-studio/projects-light.svg" width="48.5%" alt="ICT_RWSWEBSITE" /></a>
-  <a href="https://github.com/justsebdev/Cafe_Website"><img src="./profile/pixel-studio/projects-light.svg" width="48.5%" alt="Cafe_Website" /></a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
+    <img src="./profile/cards/stats-light.svg" alt="Statistics" width="630" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg" />
+    <img src="./profile/cards/stack-light.svg" alt="Tech Stack" width="630" />
+  </picture>
 </p>
 
-![GitHub activity for justsebdev](./profile/pixel-studio/activity-light.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
+    <img src="./profile/cards/languages-light.svg" alt="Languages" width="630" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg" />
+    <img src="./profile/cards/projects-light.svg" alt="Projects" width="630" />
+  </picture>
+</p>
 
-## > FOCUS
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/links-dark.svg" />
+    <img src="./profile/cards/links-light.svg" alt="Links" width="630" />
+  </picture>
+</p>
 
-- Building full-stack applications with TypeScript, Rust, and React
-- Refactoring legacy projects and building modern web applications
-- Creating developer tools and educational platforms
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg" />
+    <img src="./profile/cards/streak-light.svg" alt="Contribution Streak" width="1280" />
+  </picture>
+</p>
 
-Pixel Studio · generated with pixel-studio
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg" />
+    <img src="./profile/cards/footer-light.svg" alt="Footer" width="1280" />
+  </picture>
+</p>
