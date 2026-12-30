@@ -1,0 +1,80 @@
+{
+  "github": {
+    "username": "justsebdev"
+  },
+  "name": "SEB",
+  "role": "Full stack developer who develops systems, web apps, etc",
+  "location": "MANILA, PHILIPPINES",
+  "photo": "assets/photo.jpg",
+  "about": [
+    "Refactoring Old Projects, and building new apps",
+    "Rust and React and TypeScript",
+    "SHS 2023"
+  ],
+  "stack": [
+    { "name": "HTML", "slug": "html5", "level": "intermediate" },
+    { "name": "CSS", "slug": "css", "level": "intermediate" },
+    { "name": "JavaScript", "slug": "javascript", "level": "intermediate" },
+    { "name": "React", "slug": "react", "level": "intermediate" },
+    { "name": "Tailwind", "slug": "tailwindcss", "level": "intermediate" },
+    { "name": "Python", "slug": "python", "level": "intermediate" },
+    { "name": "Java", "slug": "java", "level": "intermediate" },
+    { "name": "SQL", "slug": "sql", "level": "intermediate" },
+    { "name": "TypeScript", "slug": "typescript", "level": "intermediate" },
+    { "name": "Rust", "slug": "rust", "level": "intermediate" },
+    { "name": "C++", "slug": "cplusplus", "level": "intermediate" },
+    { "name": "C#", "slug": "csharp", "level": "intermediate" }
+  ],
+  "projects": [
+    {
+      "name": "Alien-Run",
+      "url": "https://github.com/justsebdev/Alien-Run",
+      "description": "First-year activity game: pilot a runner dodging alien obstacles.",
+      "language": "Python",
+      "tags": ["python", "pygame", "game"]
+    },
+    {
+      "name": "server_LMS",
+      "url": "https://github.com/justsebdev/server_LMS",
+      "description": "Server-side learning management system for course tracking.",
+      "language": "JavaScript",
+      "tags": ["node", "backend", "lms"]
+    },
+    {
+      "name": "ICT_RWSWEBSITE",
+      "url": "https://github.com/justsebdev/ICT_RWSWEBSITE",
+      "description": "Magazine overview site for the ICT radio and web station.",
+      "language": "CSS",
+      "tags": ["web", "magazine", "css"]
+    },
+    {
+      "name": "Cafe_Website",
+      "url": "https://github.com/justsebdev/Cafe_Website",
+      "description": "Landing page for a neighborhood cafe menu and reservations.",
+      "language": "HTML",
+      "tags": ["html", "landing", "design"]
+    }
+  ],
+  "links": [
+    { "label": "Instagram", "url": "https://www.instagram.com/justsebdev/" },
+    { "label": "GitHub", "url": "https://github.com/justsebdev" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/justsebdev" },
+    { "label": "Email", "url": "mailto:sebastian@justsebdev.dev" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
