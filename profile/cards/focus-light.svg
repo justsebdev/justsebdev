@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="88" viewBox="0 0 760 88" role="img" aria-labelledby="title">
+  <title id="title">What I'm working on</title>
+  <style>
+    @keyframes showFirst {
+      0%, 27%, 100% { opacity: 1; }
+      33%, 94% { opacity: 0; }
+    }
+    @keyframes showSecond {
+      0%, 31%, 65%, 100% { opacity: 0; }
+      37%, 59% { opacity: 1; }
+    }
+    @keyframes showThird {
+      0%, 63%, 100% { opacity: 0; }
+      69%, 92% { opacity: 1; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .first { animation: showFirst 12s ease-in-out infinite; }
+    .second { animation: showSecond 12s ease-in-out infinite; }
+    .third { animation: showThird 12s ease-in-out infinite; }
+    .dot { animation: pulse 2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .first, .second, .third, .dot { animation: none; }
+      .first { opacity: 1; }
+      .second, .third { opacity: 0; }
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="86" rx="14" fill="#F6F8FA" stroke="#D0D7DE" />
+  <rect x="1" y="1" width="4" height="86" rx="2" fill="#0969DA" />
+  <circle class="dot" cx="30" cy="31" r="4" fill="#8250DF" />
+  <text x="43" y="35" fill="#59636E" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">CURRENT FOCUS</text>
+  <text class="first" x="30" y="67" fill="#1F2328" font-family="JetBrains Mono, monospace" font-size="20">Refactoring old projects</text>
+  <text class="second" x="30" y="67" fill="#1F2328" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Building new apps</text>
+  <text class="third" x="30" y="67" fill="#1F2328" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Exploring Rust, React &amp; TypeScript</text>
+</svg>

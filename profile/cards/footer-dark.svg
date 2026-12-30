@@ -6,26 +6,26 @@
   font-display: swap;
   src: url(data:application/font/woff2;base64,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) format('woff2');
 }</style>
-<rect width="1280" height="120" fill="#140A0B"></rect>
-<rect x="0" y="0" width="1280" height="120" fill="none" stroke="#2E1A1C" stroke-width="1"></rect>
+<rect width="1280" height="120" fill="#0D1117"></rect>
+<rect x="0" y="0" width="1280" height="120" fill="none" stroke="#30363D" stroke-width="1"></rect>
 
 <defs>
   <!-- Main card gradient -->
   <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#140A0B" />
-    <stop offset="100%" stop-color="#1E1213" />
+    <stop offset="0%" stop-color="#0D1117" />
+    <stop offset="100%" stop-color="#161B22" />
   </linearGradient>
 
   <!-- Accent gradient -->
   <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 
   <!-- Text gradient for headlines -->
   <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#FBF3EC" />
-    <stop offset="100%" stop-color="#A98F8B" />
+    <stop offset="0%" stop-color="#F0F6FC" />
+    <stop offset="100%" stop-color="#8B949E" />
   </linearGradient>
 
   <!-- Glow effect -->
@@ -39,30 +39,23 @@
 
   <!-- Soft shadow -->
   <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.4"/>
+    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#010409" flood-opacity="0.45"/>
   </filter>
 
   <!-- Language icon gradient -->
   <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 
   <!-- Stats bar gradient -->
   <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 </defs>
-<text x="640" y="52" font-family="JetBrains Mono" font-size="28" fill="#FBF3EC" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="animation: fadeInUp 0.6s ease-out 0.2s both;">git push origin main</text><text x="640" y="92" font-family="JetBrains Mono" font-size="14" fill="#28CA42" text-anchor="middle" font-weight="500" style="animation: fadeInUp 0.6s ease-out 0.6s both;">Everything up-to-date</text><circle cx="538" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0s both, pulse 2s ease-in-out 1s infinite;"></circle><circle cx="556" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.1s both, pulse 2s ease-in-out 1.1s infinite;"></circle><circle cx="574" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.2s both, pulse 2s ease-in-out 1.2s infinite;"></circle><circle cx="592" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.30000000000000004s both, pulse 2s ease-in-out 1.3s infinite;"></circle><circle cx="610" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.4s both, pulse 2s ease-in-out 1.4s infinite;"></circle><circle cx="628" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.5s both, pulse 2s ease-in-out 1.5s infinite;"></circle><circle cx="646" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.6000000000000001s both, pulse 2s ease-in-out 1.6s infinite;"></circle><circle cx="664" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.7000000000000001s both, pulse 2s ease-in-out 1.7000000000000002s infinite;"></circle><circle cx="682" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.8s both, pulse 2s ease-in-out 1.8s infinite;"></circle><circle cx="700" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.9s both, pulse 2s ease-in-out 1.9s infinite;"></circle><circle cx="718" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 1s both, pulse 2s ease-in-out 2s infinite;"></circle><circle cx="736" cy="100" r="6" fill="#FBF3EC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 1.1s both, pulse 2s ease-in-out 2.1s infinite;"></circle><text x="1260" y="110" font-family="JetBrains Mono" font-size="10" fill="#A98F8B" text-anchor="end" opacity="0.6">Sample data</text>
+<text x="640" y="52" font-family="JetBrains Mono" font-size="28" fill="#F0F6FC" text-anchor="middle" dominant-baseline="middle" font-weight="500" style="animation: fadeInUp 0.6s ease-out 0.2s both;">git push origin main</text><text x="640" y="92" font-family="JetBrains Mono" font-size="14" fill="#3FB950" text-anchor="middle" font-weight="500" style="animation: fadeInUp 0.6s ease-out 0.6s both;">Everything up-to-date</text><circle cx="538" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0s both, pulse 2s ease-in-out 1s infinite;"></circle><circle cx="556" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.1s both, pulse 2s ease-in-out 1.1s infinite;"></circle><circle cx="574" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.2s both, pulse 2s ease-in-out 1.2s infinite;"></circle><circle cx="592" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.30000000000000004s both, pulse 2s ease-in-out 1.3s infinite;"></circle><circle cx="610" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.4s both, pulse 2s ease-in-out 1.4s infinite;"></circle><circle cx="628" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.5s both, pulse 2s ease-in-out 1.5s infinite;"></circle><circle cx="646" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.6000000000000001s both, pulse 2s ease-in-out 1.6s infinite;"></circle><circle cx="664" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.7000000000000001s both, pulse 2s ease-in-out 1.7000000000000002s infinite;"></circle><circle cx="682" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.8s both, pulse 2s ease-in-out 1.8s infinite;"></circle><circle cx="700" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 0.9s both, pulse 2s ease-in-out 1.9s infinite;"></circle><circle cx="718" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 1s both, pulse 2s ease-in-out 2s infinite;"></circle><circle cx="736" cy="100" r="6" fill="#F0F6FC" opacity="0.3" style="animation: scaleIn 0.3s ease-out 1.1s both, pulse 2s ease-in-out 2.1s infinite;"></circle><text x="1260" y="110" font-family="JetBrains Mono" font-size="10" fill="#8B949E" text-anchor="end" opacity="0.6">Sample data</text>
 <style>
-@keyframes cardBuild {
-  0%   { opacity: 0; }
-  17%  { opacity: 1; }
-  83%  { opacity: 1; }
-  92%  { opacity: 0; }
-  100% { opacity: 0; }
-}
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(15px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -79,13 +72,33 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
 }
-@keyframes progressFill {
-  0% { stroke-dashoffset: 100; }
-  100% { stroke-dashoffset: 0; }
+@keyframes barGrow {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }
-svg { animation: cardBuild 12s linear infinite; }
+@keyframes ringBreathe {
+  0%, 100% { stroke-width: 8; }
+  50% { stroke-width: 10; }
+}
+@keyframes ringBreatheAvatar {
+  0%, 100% { stroke-width: 4; }
+  50% { stroke-width: 5; }
+}
+@keyframes ringBreatheSmall {
+  0%, 100% { stroke-width: 5; }
+  50% { stroke-width: 6; }
+}
+@keyframes accentPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes todayPulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 2.5; }
+}
+svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  svg { animation: none; opacity: 1; }
+  svg { opacity: 1; }
   * { animation: none !important; }
 }
 </style>

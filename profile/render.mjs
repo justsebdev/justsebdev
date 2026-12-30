@@ -74,13 +74,6 @@ const INLINE_ICONS = {
 function modernAnimationStyles() {
   return `
 <style>
-@keyframes cardBuild {
-  0%   { opacity: 0; }
-  17%  { opacity: 1; }
-  83%  { opacity: 1; }
-  92%  { opacity: 0; }
-  100% { opacity: 0; }
-}
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(20px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -113,9 +106,13 @@ function modernAnimationStyles() {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
-svg { animation: cardBuild 12s linear infinite; }
+@keyframes accentPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  svg { animation: none; opacity: 1; }
+  svg { opacity: 1; }
   * { animation: none !important; transition: none !important; }
 }
 </style>
@@ -125,13 +122,6 @@ svg { animation: cardBuild 12s linear infinite; }
 function cardAnimationStyles() {
   return `
 <style>
-@keyframes cardBuild {
-  0%   { opacity: 0; }
-  17%  { opacity: 1; }
-  83%  { opacity: 1; }
-  92%  { opacity: 0; }
-  100% { opacity: 0; }
-}
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(15px); }
   100% { opacity: 1; transform: translateY(0); }
@@ -148,13 +138,33 @@ function cardAnimationStyles() {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-3px); }
 }
-@keyframes progressFill {
-  0% { stroke-dashoffset: 100; }
-  100% { stroke-dashoffset: 0; }
+@keyframes barGrow {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
 }
-svg { animation: cardBuild 12s linear infinite; }
+@keyframes ringBreathe {
+  0%, 100% { stroke-width: 8; }
+  50% { stroke-width: 10; }
+}
+@keyframes ringBreatheAvatar {
+  0%, 100% { stroke-width: 4; }
+  50% { stroke-width: 5; }
+}
+@keyframes ringBreatheSmall {
+  0%, 100% { stroke-width: 5; }
+  50% { stroke-width: 6; }
+}
+@keyframes accentPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes todayPulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 2.5; }
+}
+svg { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  svg { animation: none; opacity: 1; }
+  svg { opacity: 1; }
   * { animation: none !important; }
 }
 </style>
@@ -173,13 +183,13 @@ function getGradients(themeName) {
   <!-- Main card gradient -->
   <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="${theme.card || theme.bg}" />
-    <stop offset="100%" stop-color="${isDark ? '#1E1213' : '#F5E8E0'}" />
+    <stop offset="100%" stop-color="${isDark ? '#161B22' : '#F6F8FA'}" />
   </linearGradient>
 
   <!-- Accent gradient -->
   <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 
   <!-- Text gradient for headlines -->
@@ -199,19 +209,19 @@ function getGradients(themeName) {
 
   <!-- Soft shadow -->
   <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="${isDark ? '#000000' : '#000000'}" flood-opacity="${isDark ? '0.4' : '0.1'}"/>
+    <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="${isDark ? '#010409' : '#57606A'}" flood-opacity="${isDark ? '0.45' : '0.12'}"/>
   </filter>
 
   <!-- Language icon gradient -->
   <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 
   <!-- Stats bar gradient -->
   <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-    <stop offset="0%" stop-color="#E1141A" />
-    <stop offset="100%" stop-color="#FF6B35" />
+    <stop offset="0%" stop-color="#58A6FF" />
+    <stop offset="100%" stop-color="#A371F7" />
   </linearGradient>
 </defs>
 `;
@@ -263,7 +273,7 @@ export async function headerCard(data, config, themeName = 'light') {
     fill: 'none',
     stroke: 'url(#accentGradient)',
     'stroke-width': 4,
-    style: 'animation: fadeInUp 0.8s ease-out 0.2s both; filter: url(#glow);',
+    style: 'animation: fadeInUp 0.8s ease-out 0.2s both, ringBreatheAvatar 3s ease-in-out 1s infinite; filter: url(#glow);',
   });
 
   // Avatar placeholder (circle with initials)
@@ -329,9 +339,9 @@ export async function headerCard(data, config, themeName = 'light') {
 
   // Stats badges
   const badges = [
-    { label: `${data.counts.repos} Repos`, color: '#E1141A' },
-    { label: `${data.counts.stars} Stars`, color: '#FF6B35' },
-    { label: `${data.counts.commits} Commits`, color: '#3178C6' },
+    { label: `${data.counts.repos} Repos`, color: '#58A6FF' },
+    { label: `${data.counts.stars} Stars`, color: '#A371F7' },
+    { label: `${data.counts.commits} Commits`, color: '#3FB950' },
   ];
 
   badges.forEach((badge, i) => {
@@ -342,6 +352,7 @@ export async function headerCard(data, config, themeName = 'light') {
       style: `animation: scaleIn 0.5s ease-out ${0.6 + i * 0.1}s both;`,
     }, `
       <rect x="${bx}" y="${by}" width="160" height="44" rx="22" fill="${theme.card || theme.bg}" stroke="${theme.border}" stroke-width="1" filter="url(#softShadow)" />
+      <rect x="${bx}" y="${by}" width="4" height="44" rx="2" fill="${badge.color}" />
       <text x="${bx + 80}" y="${by + 28}" font-family="JetBrains Mono" font-size="14" fill="${theme.text}" text-anchor="middle" font-weight="500">${badge.label}</text>
     `);
   });
@@ -382,157 +393,141 @@ export async function headerCard(data, config, themeName = 'light') {
 export async function aboutCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 1280;
-  const height = 420;
-  const padding = 60;
+  const height = 360;
+  const padding = 40;
   const isDark = themeName === 'dark';
 
   let inner = '';
   inner += getGradients(themeName);
 
-  // Terminal window background
   const termX = padding;
-  const termY = padding;
+  const termY = 32;
   const termW = width - padding * 2;
-  const termH = height - padding * 2;
+  const termH = height - termY - 32;
+  const headerH = 42;
 
-  // Terminal background
   inner += el('rect', {
     x: termX, y: termY,
     width: termW, height: termH,
-    rx: 12, ry: 12,
-    fill: isDark ? '#0D0D0D' : '#FFFFFF',
+    rx: 16, ry: 16,
+    fill: isDark ? '#0D1117' : '#F6F8FA',
     stroke: theme.border,
     'stroke-width': 1,
     filter: 'url(#softShadow)',
     style: 'animation: fadeInUp 0.6s ease-out 0.1s both;',
   });
 
-  // Terminal header bar
   inner += el('rect', {
     x: termX, y: termY,
-    width: termW, height: 44,
-    rx: 12, ry: 12,
-    fill: isDark ? '#1A1A1A' : '#F5F5F5',
+    width: termW, height: headerH,
+    rx: 16, ry: 16,
+    fill: isDark ? '#161B22' : '#EAEEF2',
   });
-  // Fix bottom corners of header
   inner += el('rect', {
-    x: termX, y: termY + 32,
-    width: termW, height: 12,
-    fill: isDark ? '#1A1A1A' : '#F5F5F5',
+    x: termX, y: termY + headerH - 10,
+    width: termW, height: 10,
+    fill: isDark ? '#161B22' : '#EAEEF2',
   });
 
-  // Traffic lights
-  const lightColors = isDark ? ['#FF5F57', '#FEBC2E', '#28CA42'] : ['#FF5F57', '#FEBC2E', '#28CA42'];
+  const lightColors = ['#FF5F57', '#FEBC2E', '#3FB950'];
   lightColors.forEach((color, i) => {
     inner += el('circle', {
       cx: termX + 20 + i * 18,
       cy: termY + 22,
-      r: 7,
+      r: 6,
       fill: color,
       style: `animation: scaleIn 0.3s ease-out ${0.15 + i * 0.05}s both;`,
     });
   });
 
-  // Terminal title
   inner += el('text', {
     x: termX + termW / 2,
-    y: termY + 29,
+    y: termY + 27,
     'font-family': 'JetBrains Mono',
-    'font-size': 13,
+    'font-size': 16,
     fill: theme.secondary,
     'text-anchor': 'middle',
     'font-weight': 500,
     style: 'animation: fadeIn 0.4s ease-out 0.3s both;',
-  }, 'about.txt — JetBrains Mono — 1280×420');
+  }, 'SEB / about.txt');
 
-  // Content area
-  let contentY = termY + 70;
-  const lineHeight = 32;
-
-  // Prompt
+  const columnDividerX = 660;
   inner += el('text', {
-    x: termX + 30,
-    y: contentY,
+    x: termX + 36,
+    y: termY + 88,
     'font-family': 'JetBrains Mono',
-    'font-size': 15,
+    'font-size': 19,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.4s ease-out 0.4s both;',
   }, '$ cat about.txt');
-  contentY += lineHeight + 10;
 
-  // About lines
+  let aboutY = termY + 124;
   config.about.forEach((line, i) => {
-    inner += el('text', {
-      x: termX + 30,
-      y: contentY,
-      'font-family': 'JetBrains Mono',
-      'font-size': 15,
-      fill: theme.text,
-      style: `animation: fadeInUp 0.4s ease-out ${0.5 + i * 0.1}s both;`,
-    }, line);
-    contentY += lineHeight;
+    const wrappedLines = wrapText(line, 520, 20);
+    wrappedLines.forEach((wrappedLine, lineIndex) => {
+      inner += el('text', {
+        x: termX + 36,
+        y: aboutY,
+        'font-family': 'JetBrains Mono',
+        'font-size': 20,
+        fill: theme.text,
+        style: `animation: fadeInUp 0.45s ease-out ${0.5 + i * 0.12 + lineIndex * 0.04}s both;`,
+      }, wrappedLine);
+      aboutY += 31;
+    });
   });
 
-  contentY += 15;
-
-  // Divider
   inner += el('line', {
-    x1: termX + 30,
-    y1: contentY,
-    x2: termX + termW - 30,
-    y2: contentY,
+    x1: columnDividerX,
+    y1: termY + 62,
+    x2: columnDividerX,
+    y2: termY + termH - 24,
     stroke: theme.border,
     'stroke-width': 1,
-    'stroke-dasharray': '8,4',
-    style: 'animation: fadeIn 0.5s ease-out 0.8s both;',
+    style: 'animation: fadeIn 0.5s ease-out 0.65s both;',
   });
-  contentY += 20;
 
-  // Git status
   inner += el('text', {
-    x: termX + 30,
-    y: contentY,
+    x: columnDividerX + 36,
+    y: termY + 88,
     'font-family': 'JetBrains Mono',
-    'font-size': 15,
+    'font-size': 19,
     fill: theme.secondary,
-    style: 'animation: fadeInUp 0.4s ease-out 0.9s both;',
+    style: 'animation: fadeInUp 0.4s ease-out 0.7s both;',
   }, '$ git status');
-  contentY += lineHeight;
 
-  inner += el('text', {
-    x: termX + 30,
-    y: contentY,
-    'font-family': 'JetBrains Mono',
-    'font-size': 15,
-    fill: '#28CA42',
-    style: 'animation: fadeInUp 0.4s ease-out 1.0s both;',
-  }, 'On branch main');
-  contentY += lineHeight;
+  const statusLines = [
+    { text: 'On branch main', color: '#3FB950' },
+    { text: 'HEAD -> main', color: '#58A6FF' },
+    { text: "Your branch is up to date with 'origin/main'.", color: theme.text },
+    { text: 'nothing to commit, working tree clean', color: '#3FB950' },
+  ];
+  statusLines.forEach((line, i) => {
+    inner += el('text', {
+      x: columnDividerX + 36,
+      y: termY + 126 + i * 35,
+      'font-family': 'JetBrains Mono',
+      'font-size': 17,
+      fill: line.color,
+      style: `animation: fadeInUp 0.4s ease-out ${0.8 + i * 0.1}s both;`,
+    }, line.text);
+  });
 
-  inner += el('text', {
-    x: termX + 30,
-    y: contentY,
-    'font-family': 'JetBrains Mono',
-    'font-size': 15,
-    fill: theme.text,
-    style: 'animation: fadeInUp 0.4s ease-out 1.1s both;',
-  }, 'Your branch is up to date with \'origin/main\'.');
-  contentY += lineHeight;
-
-  inner += el('text', {
-    x: termX + 30,
-    y: contentY,
-    'font-family': 'JetBrains Mono',
-    'font-size': 15,
-    fill: '#28CA42',
-    style: 'animation: fadeInUp 0.4s ease-out 1.2s both;',
-  }, 'nothing to commit, working tree clean');
+  inner += el('rect', {
+    x: columnDividerX + 420,
+    y: termY + 126 + 3 * 35 - 17,
+    width: 10,
+    height: 18,
+    rx: 2,
+    fill: '#3FB950',
+    style: 'animation: accentPulse 1s steps(2, start) 1.3s infinite;',
+  });
 
   // Sample data label
   if (data.sample) {
     inner += el('text', {
-      x: termX + termW - 20,
-      y: termY + termH - 20,
+      x: width - padding,
+      y: height - 10,
       'font-family': 'JetBrains Mono',
       'font-size': 11,
       fill: theme.secondary,
@@ -542,7 +537,7 @@ export async function aboutCard(data, config, themeName = 'light') {
   }
 
   const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
-  const subsetText = config.about.join(' ') + ' git status branch main commit';
+  const subsetText = config.about.join(' ') + ' cat about.txt git status On branch main HEAD origin main up to date nothing to commit working tree clean';
   return embedFont(svg, subsetText, theme);
 }
 
@@ -553,7 +548,7 @@ export async function aboutCard(data, config, themeName = 'light') {
 export async function stackCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
-  const height = 420;
+  const height = 450;
   const padding = 24;
   const isDark = themeName === 'dark';
 
@@ -629,7 +624,7 @@ export async function stackCard(data, config, themeName = 'light') {
       height: 4,
       rx: 16, ry: 0,
       fill: langColor,
-      style: `animation: progressFill 0.6s ease-out ${delay + 0.2}s both;`,
+      style: `animation: fadeIn 0.6s ease-out ${delay + 0.2}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
     });
 
     // Icon
@@ -679,7 +674,7 @@ export async function stackCard(data, config, themeName = 'light') {
     }, item.name);
 
     // Level badge
-    const levelColors = { beginner: '#FEBC2E', intermediate: '#28CA42', advanced: '#E1141A' };
+    const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
     const levelColor = levelColors[item.level] || levelColors.intermediate;
     inner += el('g', {
       transform: `translate(${x + tileW - 8}, ${y + 8})`,
@@ -715,17 +710,16 @@ export async function stackCard(data, config, themeName = 'light') {
 export function statsCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
-  const height = 420;
+  const height = 270;
   const padding = 24;
-  const isDark = themeName === 'dark';
 
   const stats = [
-    { label: 'Repositories', value: data.counts.repos, icon: 'repo', color: '#E1141A', max: 100 },
-    { label: 'Stars Earned', value: data.counts.stars, icon: 'star', color: '#FF6B35', max: 500 },
-    { label: 'Commits', value: data.counts.commits, icon: 'commit', color: '#3178C6', max: 1000 },
-    { label: 'Pull Requests', value: data.counts.prs, icon: 'pr', color: '#28CA42', max: 200 },
-    { label: 'Issues', value: data.counts.issues, icon: 'issue', color: '#FEBC2E', max: 100 },
-    { label: 'Contributions', value: data.contributions.total, icon: 'contrib', color: '#E1141A', max: 2000 },
+    { label: 'Repositories', value: data.counts.repos, icon: 'repo', color: '#58A6FF', max: 100 },
+    { label: 'Stars Earned', value: data.counts.stars, icon: 'star', color: '#A371F7', max: 500 },
+    { label: 'Commits', value: data.counts.commits, icon: 'commit', color: '#3FB950', max: 1000 },
+    { label: 'Pull Requests', value: data.counts.prs, icon: 'pr', color: '#3FB950', max: 200 },
+    { label: 'Issues', value: data.counts.issues, icon: 'issue', color: '#D29922', max: 100 },
+    { label: 'Contributions', value: data.contributions.total, icon: 'contrib', color: '#F0883E', max: 2000 },
   ];
 
   let inner = '';
@@ -734,9 +728,9 @@ export function statsCard(data, config, themeName = 'light') {
   // Header
   inner += el('text', {
     x: padding,
-    y: 44,
+    y: 36,
     'font-family': 'JetBrains Mono',
-    'font-size': 22,
+    'font-size': 24,
     fill: theme.text,
     'font-weight': 600,
     style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
@@ -744,39 +738,40 @@ export function statsCard(data, config, themeName = 'light') {
 
   inner += el('text', {
     x: padding,
-    y: 70,
+    y: 59,
     'font-family': 'JetBrains Mono',
-    'font-size': 12,
+    'font-size': 14,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, 'GitHub activity overview');
+  }, 'A quick look at my GitHub activity');
 
-  // 2x3 grid
-  const cols = 2;
-  const rows = 3;
-  const cardW = (width - padding * 2 - 16) / cols;
-  const cardH = (height - 100 - 16 * (rows - 1)) / rows;
-  const startY = 95;
+  const cols = 3;
+  const cardGap = 12;
+  const cardW = (width - padding * 2 - cardGap * (cols - 1)) / cols;
+  const cardH = 76;
+  const startY = 82;
 
   stats.forEach((stat, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
-    const x = padding + col * (cardW + 16);
-    const y = startY + row * (cardH + 16);
+    const x = padding + col * (cardW + cardGap);
+    const y = startY + row * (cardH + cardGap);
     const delay = 0.15 + i * 0.08;
     const pct = Math.min(100, (stat.value / stat.max) * 100);
-    const radius = 40;
+    const radius = 18;
     const circumference = 2 * Math.PI * radius;
     const offset = circumference * (1 - pct / 100);
-    const cx = x + cardW / 2;
-    const cy = y + 60;
+    const cx = x + cardW - 30;
+    const cy = y + cardH / 2;
+    const ringAnimation = `ringDraw${i}`;
 
-    // Card background
+    inner += `<style>@keyframes ${ringAnimation} { from { stroke-dashoffset: ${circumference}; } to { stroke-dashoffset: ${offset}; } }</style>`;
+
     inner += el('rect', {
       x, y,
       width: cardW,
       height: cardH,
-      rx: 16, ry: 16,
+      rx: 12, ry: 12,
       fill: theme.card || theme.bg,
       stroke: theme.border,
       'stroke-width': 1,
@@ -784,73 +779,74 @@ export function statsCard(data, config, themeName = 'light') {
       style: `animation: scaleIn 0.4s ease-out ${delay}s both;`,
     });
 
-    // Progress ring background
+    inner += el('rect', {
+      x,
+      y: y + 12,
+      width: 3,
+      height: cardH - 24,
+      rx: 2,
+      fill: stat.color,
+      style: `animation: fadeIn 0.4s ease-out ${delay + 0.1}s both, accentPulse 3s ease-in-out ${delay + 1}s infinite;`,
+    });
+
     inner += el('circle', {
       cx, cy, r: radius,
       fill: 'none',
       stroke: theme.border,
-      'stroke-width': 8,
+      'stroke-width': 5,
       style: `animation: fadeIn 0.5s ease-out ${delay + 0.1}s both;`,
     });
 
-    // Progress ring foreground
     inner += el('circle', {
       cx, cy, r: radius,
       fill: 'none',
       stroke: stat.color,
-      'stroke-width': 8,
+      'stroke-width': 5,
       'stroke-linecap': 'round',
       'stroke-dasharray': circumference,
-      'stroke-dashoffset': circumference,
+      'stroke-dashoffset': offset,
       transform: `rotate(-90 ${cx} ${cy})`,
-      style: `animation: progressFill 1s ease-out ${delay + 0.2}s both, fadeIn 0.1s ${delay + 0.1}s both;`,
+      style: `animation: ${ringAnimation} 1s ease-out ${delay + 0.2}s both, ringBreatheSmall 3s ease-in-out ${delay + 1.3}s infinite;`,
     });
 
-    // Value in center
     inner += el('text', {
-      x: cx,
-      y: cy + 6,
+      x: x + 14,
+      y: y + 36,
       'font-family': 'JetBrains Mono',
-      'font-size': 24,
+      'font-size': 25,
       fill: theme.text,
-      'text-anchor': 'middle',
-      'dominant-baseline': 'middle',
       'font-weight': 700,
       style: `animation: fadeInUp 0.5s ease-out ${delay + 0.3}s both;`,
     }, stat.value.toLocaleString());
 
-    // Label
     inner += el('text', {
-      x: cx,
-      y: y + cardH - 22,
+      x: x + 14,
+      y: y + 59,
       'font-family': 'JetBrains Mono',
-      'font-size': 12,
+      'font-size': 11,
       fill: theme.secondary,
-      'text-anchor': 'middle',
       'font-weight': 500,
       style: `animation: fadeInUp 0.5s ease-out ${delay + 0.35}s both;`,
     }, stat.label);
 
-    // Percentage
     inner += el('text', {
       x: cx,
-      y: cy + 38,
+      y: cy + 3,
       'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      'font-size': 8,
       fill: stat.color,
       'text-anchor': 'middle',
       'font-weight': 600,
       style: `animation: fadeIn 0.5s ease-out ${delay + 0.4}s both;`,
-    }, `${Math.round(pct)}% of target`);
+    }, `${Math.round(pct)}%`);
   });
 
-  // Sample data label
   if (data.sample) {
     inner += el('text', {
       x: width - padding,
-      y: height - 15,
+      y: height - 5,
       'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      'font-size': 9,
       fill: theme.secondary,
       'text-anchor': 'end',
       opacity: 0.6,
@@ -879,8 +875,7 @@ export async function languagesCard(data, config, themeName = 'light') {
   const total = data.languages.reduce((a, l) => a + l.size, 0);
   const langData = data.languages
     .map(l => ({ ...l, pct: Math.round((l.size / total) * 100) }))
-    .sort((a, b) => b.pct - a.pct)
-    .slice(0, 8); // Top 8 languages
+    .sort((a, b) => b.pct - a.pct);
 
   const LANG_ICON_MAP = {
     'javascript': 'siJavascript', 'typescript': 'siTypescript',
@@ -912,10 +907,10 @@ export async function languagesCard(data, config, themeName = 'light') {
     'font-size': 12,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `Top ${langData.length} of ${data.languages.length} • ${total.toLocaleString()} bytes`);
+  }, `All ${langData.length} languages • ${total.toLocaleString()} bytes`);
 
   // Language rows
-  const rowH = 38;
+  const rowH = 30;
   const startY = 95;
   const maxBarW = width - padding * 2 - 140;
 
@@ -986,10 +981,10 @@ export async function languagesCard(data, config, themeName = 'light') {
     // Progress bar foreground
     inner += el('rect', {
       x: barX, y: barY,
-      width: 0, height: barH,
+      width: barW, height: barH,
       rx: 6, ry: 6,
       fill: langColor,
-      style: `animation: progressFill 0.8s ease-out ${delay + 0.2}s both, fadeIn 0.1s ${delay + 0.1}s both;`,
+      style: `transform-box: fill-box; transform-origin: left center; animation: barGrow 0.8s ease-out ${delay + 0.2}s both;`,
     });
 
     // Percentage
@@ -1030,7 +1025,7 @@ export async function languagesCard(data, config, themeName = 'light') {
 export function streakCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 1280;
-  const height = 420;
+  const height = 286;
   const padding = 40;
   const isDark = themeName === 'dark';
 
@@ -1039,12 +1034,17 @@ export function streakCard(data, config, themeName = 'light') {
   const longestStreak = data.contributions.longestStreak.count;
   const total = data.contributions.total;
 
-  const weeks = 53;
+  const firstDate = calendar.length
+    ? new Date(`${calendar[0].date}T00:00:00Z`)
+    : new Date();
+  const dayOffset = (firstDate.getUTCDay() + 6) % 7;
+  const weeks = Math.ceil((calendar.length + dayOffset) / 7);
   const days = 7;
-  const squareSize = 11;
-  const gap = 3;
-  const startX = padding + 80;
-  const startY = 60;
+  const squareSize = 13;
+  const gap = 4;
+  const pitch = squareSize + gap;
+  const startX = 70;
+  const startY = 90;
 
   let inner = '';
   inner += getGradients(themeName);
@@ -1052,70 +1052,69 @@ export function streakCard(data, config, themeName = 'light') {
   // Header
   inner += el('text', {
     x: padding,
-    y: 44,
+    y: 38,
     'font-family': 'JetBrains Mono',
-    'font-size': 22,
+    'font-size': 24,
     fill: theme.text,
     'font-weight': 600,
     style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
-  }, 'Contribution Calendar');
+  }, 'Contribution calendar');
 
   inner += el('text', {
     x: padding,
-    y: 70,
+    y: 61,
     'font-family': 'JetBrains Mono',
-    'font-size': 12,
+    'font-size': 14,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `${total.toLocaleString()} contributions in the last year`);
+  }, `${total.toLocaleString()} contributions · last 12 months`);
 
-  // Day labels
   const dayLabels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  dayLabels.forEach((label, i) => {
-    if (i % 2 === 0) {
+  dayLabels.forEach((label, day) => {
+    if (day % 2 === 0) {
       inner += el('text', {
-        x: padding + 15,
-        y: startY + i * (squareSize + gap) + squareSize / 2 + 4,
+        x: startX - 12,
+        y: startY + day * pitch + squareSize / 2 + 4,
         'font-family': 'JetBrains Mono',
-        'font-size': 10,
+        'font-size': 11,
         fill: theme.secondary,
         'text-anchor': 'end',
-        'dominant-baseline': 'middle',
         style: 'animation: fadeIn 0.4s ease-out 0.3s both;',
       }, label);
     }
   });
 
-  // Month labels
   const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const daysPerMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-  let dayOfYear = 0;
-  monthNames.forEach((month, m) => {
-    const weekOfMonth = Math.floor(dayOfYear / 7);
-    const x = startX + weekOfMonth * (squareSize + gap);
+  let lastMonth = '';
+  let lastMonthX = -Infinity;
+  calendar.forEach((day, idx) => {
+    const date = new Date(`${day.date}T00:00:00Z`);
+    const monthKey = `${date.getUTCFullYear()}-${date.getUTCMonth()}`;
+    if (monthKey === lastMonth) return;
+    lastMonth = monthKey;
+
+    const week = Math.floor((idx + dayOffset) / 7);
+    const x = startX + week * pitch;
+    if (x - lastMonthX < 34) return;
+    lastMonthX = x;
+
     inner += el('text', {
-      x: x,
-      y: startY - 10,
+      x,
+      y: startY - 13,
       'font-family': 'JetBrains Mono',
-      'font-size': 10,
+      'font-size': 12,
       fill: theme.secondary,
       style: 'animation: fadeIn 0.4s ease-out 0.35s both;',
-    }, month);
-    dayOfYear += daysPerMonth[m];
+    }, monthNames[date.getUTCMonth()]);
   });
 
-  // Legend
-  const legendY = startY + days * (squareSize + gap) + 20;
-  const legendColors = isDark
-    ? ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353']
-    : ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'];
-  const legendLabels = ['No contributions', '1-3', '4-6', '7-9', '10+'];
-
-  legendColors.forEach((color, i) => {
-    const lx = padding + i * 180;
+  const legendY = startY + days * pitch + 16;
+  const legendLabels = ['No activity', '1-3', '4-6', '7-9', '10+'];
+  theme.squares.forEach((color, i) => {
+    const lx = startX + i * 112;
     inner += el('rect', {
       x: lx, y: legendY,
-      width: 12, height: 12,
+      width: 13, height: 13,
       rx: 2, ry: 2,
       fill: color,
       stroke: theme.border,
@@ -1123,10 +1122,10 @@ export function streakCard(data, config, themeName = 'light') {
       style: `animation: fadeInUp 0.3s ease-out ${0.4 + i * 0.05}s both;`,
     });
     inner += el('text', {
-      x: lx + 20,
-      y: legendY + 9,
+      x: lx + 19,
+      y: legendY + 11,
       'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      'font-size': 12,
       fill: theme.secondary,
     }, legendLabels[i]);
   });
@@ -1143,10 +1142,11 @@ export function streakCard(data, config, themeName = 'light') {
 
   // Contribution squares
   calendar.forEach((day, idx) => {
-    const week = Math.floor(idx / 7);
-    const dayOfWeek = idx % 7;
-    const x = startX + week * (squareSize + gap);
-    const y = startY + dayOfWeek * (squareSize + gap);
+    const position = idx + dayOffset;
+    const week = Math.floor(position / 7);
+    const dayOfWeek = position % 7;
+    const x = startX + week * pitch;
+    const y = startY + dayOfWeek * pitch;
 
     let level = 0;
     if (day.count > 0) {
@@ -1155,79 +1155,103 @@ export function streakCard(data, config, themeName = 'light') {
 
     const inCurrentStreak = idx >= streakStartIdx && idx <= streakEndIdx && day.count > 0;
     const inLongestStreak = longestStart >= 0 && idx >= longestStart && idx <= longestEnd && day.count > 0;
-
-    let color = isDark
-      ? ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353'][level]
-      : ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'][level];
-
-    if (inCurrentStreak) color = '#E1141A';
-    else if (inLongestStreak) color = '#FF6B35';
-
-    const delay = idx * 0.003;
+    const outline = inCurrentStreak
+      ? (isDark ? '#58A6FF' : '#0969DA')
+      : inLongestStreak
+        ? (isDark ? '#A371F7' : '#8250DF')
+        : 'none';
+    const delay = Math.min(idx * 0.002, 0.8);
+    const isToday = idx === calendar.length - 1 && day.count > 0;
 
     inner += el('rect', {
       x, y,
       width: squareSize,
       height: squareSize,
-      fill: color,
+      fill: theme.squares[level],
       rx: 2, ry: 2,
-      stroke: inCurrentStreak || inLongestStreak ? theme.text : 'none',
-      'stroke-width': inCurrentStreak || inLongestStreak ? 1.5 : 0,
-      style: `animation: scaleIn 0.15s ease-out ${delay}s both;`,
+      stroke: outline,
+      'stroke-width': outline === 'none' ? 0 : 1.5,
+      'data-date': day.date,
+      'data-count': day.count,
+      'aria-label': `${day.date}: ${day.count} contributions`,
+      style: `animation: scaleIn 0.2s ease-out ${delay}s both${isToday ? ', todayPulse 3s ease-in-out 1.5s infinite' : ''};`,
     });
   });
 
-  // Stats panel
-  const statsX = startX + weeks * (squareSize + gap) + 50;
-  let statsY = startY + 40;
+  const statsX = startX + weeks * pitch + 30;
+  const statsWidth = width - statsX - padding;
+
+  inner += el('line', {
+    x1: statsX - 16,
+    y1: 82,
+    x2: statsX - 16,
+    y2: 244,
+    stroke: theme.border,
+    'stroke-width': 1,
+    style: 'animation: fadeIn 0.5s ease-out 0.4s both;',
+  });
 
   inner += el('text', {
     x: statsX,
-    y: statsY,
+    y: 129,
     'font-family': 'JetBrains Mono',
-    'font-size': 48,
+    'font-size': 42,
     fill: theme.text,
     'font-weight': 700,
     style: 'animation: fadeInUp 0.6s ease-out 0.5s both;',
   }, String(total));
   inner += el('text', {
     x: statsX,
-    y: statsY + 30,
+    y: 153,
     'font-family': 'JetBrains Mono',
     'font-size': 13,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.6s ease-out 0.55s both;',
   }, 'total contributions');
 
-  statsY += 70;
-  inner += el('text', {
-    x: statsX,
-    y: statsY,
-    'font-family': 'JetBrains Mono',
-    'font-size': 16,
-    fill: theme.text,
-    'font-weight': 600,
-    style: 'animation: fadeInUp 0.6s ease-out 0.6s both;',
-  }, `🔥 Current streak: ${currentStreak} days`);
-
-  statsY += 35;
-  inner += el('text', {
-    x: statsX,
-    y: statsY,
-    'font-family': 'JetBrains Mono',
-    'font-size': 16,
-    fill: theme.text,
-    'font-weight': 600,
-    style: 'animation: fadeInUp 0.6s ease-out 0.65s both;',
-  }, `🏆 Longest streak: ${longestStreak} days`);
+  [
+    { label: 'Current streak', value: `${currentStreak} days`, color: isDark ? '#58A6FF' : '#0969DA' },
+    { label: 'Longest streak', value: `${longestStreak} days`, color: isDark ? '#A371F7' : '#8250DF' },
+  ].forEach((stat, i) => {
+    const y = 172 + i * 42;
+    inner += el('rect', {
+      x: statsX,
+      y,
+      width: statsWidth,
+      height: 34,
+      rx: 9,
+      fill: theme.card || theme.bg,
+      stroke: theme.border,
+      'stroke-width': 1,
+      style: `animation: scaleIn 0.4s ease-out ${0.65 + i * 0.1}s both;`,
+    });
+    inner += el('text', {
+      x: statsX + 10,
+      y: y + 22,
+      'font-family': 'JetBrains Mono',
+      'font-size': 11,
+      fill: theme.secondary,
+      style: `animation: fadeInUp 0.4s ease-out ${0.7 + i * 0.1}s both;`,
+    }, stat.label);
+    inner += el('text', {
+      x: statsX + statsWidth - 10,
+      y: y + 22,
+      'font-family': 'JetBrains Mono',
+      'font-size': 12,
+      fill: stat.color,
+      'text-anchor': 'end',
+      'font-weight': 600,
+      style: `animation: fadeInUp 0.4s ease-out ${0.75 + i * 0.1}s both;`,
+    }, stat.value);
+  });
 
   // Sample data label
   if (data.sample) {
     inner += el('text', {
       x: width - padding,
-      y: height - 15,
+      y: height - 8,
       'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      'font-size': 10,
       fill: theme.secondary,
       'text-anchor': 'end',
       opacity: 0.6,
@@ -1273,7 +1297,7 @@ export function projectsCard(index, data, config, themeName = 'light') {
     'font-size': 12,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `${projects.length} repositories • Click to visit`);
+  }, `${projects.length} repositories • open links in README`);
 
   // 2x2 grid
   const cardW = (width - padding * 2 - 16) / 2;
@@ -1307,7 +1331,7 @@ export function projectsCard(index, data, config, themeName = 'light') {
       height: 4,
       rx: 16, ry: 0,
       fill: langColor,
-      style: `animation: progressFill 0.6s ease-out ${delay + 0.2}s both;`,
+      style: `animation: fadeIn 0.6s ease-out ${delay + 0.2}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
     });
 
     let textY = y + 30;
@@ -1480,7 +1504,7 @@ export function linksCard(index, data, config, themeName = 'light') {
       width: 5, height: btnH,
       rx: 16, ry: 0,
       fill: platform.color,
-      style: `animation: progressFill 0.5s ease-out ${delay + 0.1}s both;`,
+      style: `animation: fadeIn 0.5s ease-out ${delay + 0.1}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
     });
 
     // Platform icon
@@ -1587,7 +1611,7 @@ export function footerCard(data, config, themeName = 'light') {
     y: cmdY + 40,
     'font-family': 'JetBrains Mono',
     'font-size': 14,
-    fill: '#28CA42',
+    fill: '#3FB950',
     'text-anchor': 'middle',
     'font-weight': 500,
     style: 'animation: fadeInUp 0.6s ease-out 0.6s both;',

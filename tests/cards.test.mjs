@@ -76,12 +76,11 @@ test.describe('Card module functions', () => {
     assert.ok(textContent.includes('SEB'), 'Header contains "SEB" in text content');
   });
 
-  test('headerCard: contains face rects (40x40 = 1600 squares)', async () => {
+  test('headerCard: contains animated avatar and pixel background accents', async () => {
     const svg = await renderModule.headerCard(data, config, 'light');
-    // Count rect elements for face squares
-    const rectCount = countInSVG(svg, '<rect');
-    // Face is 40x40 = 1600 squares, plus letter grid squares
-    assert.ok(rectCount >= 1600, `Header has at least 1600 rects for face, got ${rectCount}`);
+    const circleCount = countInSVG(svg, '<circle');
+    assert.ok(circleCount >= 32, `Header has avatar and background circles, got ${circleCount}`);
+    assert.ok(svg.includes('stroke="url(#accentGradient)"'), 'Avatar has the animated accent ring');
   });
 
   test('headerCard: contains role and location', async () => {
@@ -93,9 +92,9 @@ test.describe('Card module functions', () => {
 
   test('aboutCard: contains each config about message', async () => {
     const svg = await renderModule.aboutCard(data, config, 'light');
-    const textContent = getTextContent(svg);
+    const textContent = getTextContent(svg).replace(/\s+/g, '');
     for (const msg of config.about) {
-      assert.ok(textContent.includes(msg), `About card contains "${msg}"`);
+      assert.ok(textContent.includes(msg.replace(/\s+/g, '')), `About card contains "${msg}"`);
     }
   });
 
@@ -140,6 +139,12 @@ test.describe('Card module functions', () => {
     assert.ok(svg.includes('width="630"'), 'Stats card has half-width 630');
   });
 
+  test('cards stay visible after their entrance animations', async () => {
+    const svg = await renderModule.statsCard(data, config, 'light');
+    assert.ok(!svg.includes('cardBuild'), 'Cards do not fade out in a repeating build loop');
+    assert.ok(svg.includes('svg { opacity: 1; }'), 'Card remains visible after its entrance animation');
+  });
+
   test('languagesCard: contains calendar width 53', async () => {
     const svg = await renderModule.languagesCard(data, config, 'light');
     const svgStr = typeof svg === 'string' ? svg : svg.toString();
@@ -180,6 +185,36 @@ test.describe('Card module functions', () => {
     assert.ok(textContent.includes(String(data.contributions.total)), 'Streak card shows total contributions');
     assert.ok(textContent.includes(String(data.contributions.currentStreak.count)), 'Streak card shows current streak');
     assert.ok(textContent.includes(String(data.contributions.longestStreak.count)), 'Streak card shows longest streak');
+  });
+
+  test('streakCard: aligns contribution cells to their actual weekdays', async () => {
+    const calendar = [
+      { date: '2026-03-04', count: 2 },
+      { date: '2026-03-05', count: 0 },
+      { date: '2026-03-06', count: 1 },
+      { date: '2026-03-07', count: 0 },
+      { date: '2026-03-08', count: 0 },
+      { date: '2026-03-09', count: 3 },
+      { date: '2026-03-10', count: 0 },
+    ];
+    const testData = {
+      ...data,
+      contributions: {
+        ...data.contributions,
+        calendar,
+        currentStreak: { count: 0 },
+        longestStreak: { count: 0, since: null, until: null },
+        total: 6,
+      },
+    };
+    const svg = await renderModule.streakCard(testData, config, 'light');
+    const firstCell = svg.match(/<rect(?=[^>]*data-date="2026-03-04")[^>]*>/);
+    const mondayCell = svg.match(/<rect(?=[^>]*data-date="2026-03-09")[^>]*>/);
+
+    assert.ok(firstCell, 'First contribution cell has its date');
+    assert.ok(firstCell[0].includes('x="70"') && firstCell[0].includes('y="124"'), 'Wednesday is on the Wednesday row');
+    assert.ok(mondayCell, 'Monday contribution cell has its date');
+    assert.ok(mondayCell[0].includes('x="87"') && mondayCell[0].includes('y="90"'), 'Following Monday starts a new week column');
   });
 
   test('streakCard: has correct width (1280)', async () => {

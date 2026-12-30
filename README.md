@@ -6,7 +6,10 @@
 </p>
 
 <p align="center">
-  <img src="./profile/cards/now.svg" alt="Current focus: refactoring old projects, building new apps, and exploring Rust, React, and TypeScript" width="760" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/focus-dark.svg" />
+    <img src="./profile/cards/focus-light.svg" alt="Current focus: refactoring old projects, building new apps, and exploring Rust, React, and TypeScript" width="760" />
+  </picture>
 </p>
 
 <p align="center">
@@ -109,12 +112,12 @@
 ## GitHub activity
 
 <details>
-  <summary>Show statistics, language breakdown, and contribution streak</summary>
+  <summary>Show GitHub statistics and contribution streak</summary>
   <br />
   <p align="center">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
-      <img src="./profile/cards/stats-light.svg" alt="GitHub statistics" width="48%" />
+      <img src="./profile/cards/stats-light.svg" alt="GitHub statistics" width="100%" />
     </picture>
   </p>
   <p align="center">
