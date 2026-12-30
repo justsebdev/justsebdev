@@ -76,11 +76,15 @@ test.describe('Card module functions', () => {
     assert.ok(textContent.includes('SEB'), 'Header contains "SEB" in text content');
   });
 
-  test('headerCard: contains animated avatar and pixel background accents', async () => {
+  test('headerCard: contains the animated avatar and tech-grid accents', async () => {
     const svg = await renderModule.headerCard(data, config, 'light');
     const circleCount = countInSVG(svg, '<circle');
-    assert.ok(circleCount >= 32, `Header has avatar and background circles, got ${circleCount}`);
+    assert.ok(circleCount >= 8, `Header has avatar and circuit nodes, got ${circleCount}`);
+    assert.ok(svg.includes('techGrid'), 'Header uses the shared technical grid');
+    assert.ok(svg.includes('M910 62H1034V105H1095'), 'Header includes circuit-style traces');
     assert.ok(svg.includes('stroke="url(#accentGradient)"'), 'Avatar has the animated accent ring');
+    assert.ok(svg.includes('href="data:image/png;base64,'), 'Header embeds the profile avatar image');
+    assert.ok(svg.includes('clip-path="url(#avatarClip)"'), 'Avatar is cropped to a circle');
   });
 
   test('headerCard: contains role and location', async () => {
@@ -117,7 +121,16 @@ test.describe('Card module functions', () => {
     }
   });
 
-  test('stackCard: has correct width for 12 items (8 per row, 2 rows)', async () => {
+  test('stackCard: clearly states the shared intermediate level', async () => {
+    const svg = await renderModule.stackCard(data, config, 'light');
+    const textContent = getTextContent(svg);
+    assert.ok(config.stack.every(item => item.level === 'intermediate'), 'Current stack levels are all intermediate');
+    assert.ok(textContent.includes('INTERMEDIATE'), 'Stack card displays the shared level prominently');
+    assert.ok(!textContent.includes('0 advanced'), 'Stack card does not frame the data as zero advanced skills');
+    assert.ok(!textContent.includes('Sample data'), 'Self-reported skill levels are not mislabeled as sample data');
+  });
+
+  test('stackCard: has correct width for a three-column grid', async () => {
     const svg = await renderModule.stackCard(data, config, 'light');
     assert.ok(svg.includes('width="630"'), 'Stack card has half-width 630');
   });
@@ -164,6 +177,13 @@ test.describe('Card module functions', () => {
       const textContent = getTextContent(svgStr);
       assert.ok(textContent.includes(lang.name), `Languages card contains "${lang.name}"`);
     }
+  });
+
+  test('languagesCard: keeps sample-data notice in the heading, clear of the last row', async () => {
+    const svg = await renderModule.languagesCard(data, config, 'light');
+    const textContent = getTextContent(svg);
+    assert.ok(textContent.includes('Sample data'), 'Language totals are clearly identified as sample data');
+    assert.ok(textContent.includes('Other'), 'The final language row remains visible');
   });
 
   test('languagesCard: has correct width (630)', async () => {
@@ -222,18 +242,17 @@ test.describe('Card module functions', () => {
     assert.ok(svg.includes('width="1280"'), 'Streak card has full-width 1280');
   });
 
-  test('projectsCard: contains repo URLs as card payloads', async () => {
-    const svg = await renderModule.projectsCard(0, data, config, 'light');
-    const svgStr = typeof svg === 'string' ? svg : svg.toString();
-
-    // Should contain project repo name but NOT as external references
-    // The URL should be in the project data, not as href attribute
-    for (const proj of config.projects) {
-      assert.ok(svgStr.includes(proj.name), `Projects card contains "${proj.name}"`);
+  test('projectsCard: renders one distinct visual card per project', async () => {
+    for (const [index, project] of config.projects.entries()) {
+      const svg = await renderModule.projectsCard(index, data, config, 'light');
+      assert.ok(svg.includes(project.name), `Card contains "${project.name}"`);
+      assert.ok(svg.includes('FEATURED BUILD'), 'Card has a project index label');
+      assert.ok(svg.includes('OPEN REPOSITORY'), 'Card has a repository call to action');
+      assert.ok(svg.includes('<rect'), 'Card contains designed visual panels');
+      assert.ok(svg.includes(project.language), `Card labels "${project.language}"`);
+      assert.ok(!/href\s*=\s*["'][^"']*https?:\/\//i.test(svg), 'Project card keeps links in the README');
     }
-    // Verify no external href refs (SVG doesn't link, README wraps)
-    const badRef = /href\s*=\s*["'][^"']*https?:\/\//i;
-    assert.ok(!badRef.test(svgStr), 'Projects card has no external href references');
+    assert.throws(() => renderModule.projectsCard(config.projects.length, data, config, 'light'), RangeError);
   });
 
   test('projectsCard: has correct width (630 half-width)', async () => {
@@ -314,6 +333,10 @@ test.describe('main() function', () => {
 
     assert.ok(fs.existsSync(lightHeaderPath), 'header-light.svg created');
     assert.ok(fs.existsSync(darkHeaderPath), 'header-dark.svg created');
+    for (const [index] of config.projects.entries()) {
+      assert.ok(fs.existsSync(join(CARDS_DIR, `project-${index}-light.svg`)), `project-${index}-light.svg created`);
+      assert.ok(fs.existsSync(join(CARDS_DIR, `project-${index}-dark.svg`)), `project-${index}-dark.svg created`);
+    }
   });
 
   test('cards contain valid SVG', async () => {

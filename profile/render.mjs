@@ -13,19 +13,6 @@ const PROJECT_ROOT = join(__dirname, '..');
 const CARDS_DIR = join(PROJECT_ROOT, 'profile', 'cards');
 
 // ============================================================
-// Mulberry32 PRNG for deterministic patterns
-// ============================================================
-function mulberry32(seed) {
-  return function() {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// ============================================================
 // Simple-icons module loader (cached)
 // ============================================================
 let simpleIconsModule = null;
@@ -188,8 +175,8 @@ function getGradients(themeName) {
 
   <!-- Accent gradient -->
   <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#58A6FF" />
-    <stop offset="100%" stop-color="#A371F7" />
+    <stop offset="0%" stop-color="#28C8F6" />
+    <stop offset="100%" stop-color="#7468FF" />
   </linearGradient>
 
   <!-- Text gradient for headlines -->
@@ -214,16 +201,22 @@ function getGradients(themeName) {
 
   <!-- Language icon gradient -->
   <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#58A6FF" />
-    <stop offset="100%" stop-color="#A371F7" />
+    <stop offset="0%" stop-color="#28C8F6" />
+    <stop offset="100%" stop-color="#7468FF" />
   </linearGradient>
 
   <!-- Stats bar gradient -->
   <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-    <stop offset="0%" stop-color="#58A6FF" />
-    <stop offset="100%" stop-color="#A371F7" />
+    <stop offset="0%" stop-color="#28C8F6" />
+    <stop offset="100%" stop-color="#7468FF" />
   </linearGradient>
+  <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0H0V32" fill="none" stroke="${isDark ? '#9CB7E8' : '#60769A'}" stroke-width="0.7" opacity="0.16" />
+    <circle cx="0" cy="0" r="1" fill="${isDark ? '#9CB7E8' : '#60769A'}" opacity="0.2" />
+  </pattern>
 </defs>
+<rect width="100%" height="100%" fill="url(#techGrid)" opacity="${isDark ? '0.34' : '0.2'}" />
+<rect width="100%" height="3" fill="url(#accentGradient)" opacity="0.95" style="transform-origin:left; animation: barGrow 0.9s ease-out 0.1s both;" />
 `;
 }
 
@@ -241,24 +234,32 @@ export async function headerCard(data, config, themeName = 'light') {
   let inner = '';
   inner += getGradients(themeName);
 
-  // Background pattern - subtle geometric shapes
-  const seed = config.github.username.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const rng = mulberry32(seed);
-
-  for (let i = 0; i < 30; i++) {
-    const x = rng() * width;
-    const y = rng() * height;
-    const size = 20 + rng() * 60;
-    const opacity = isDark ? 0.03 : 0.05;
-    const delay = rng() * 2;
-
-    inner += el('circle', {
-      cx: x, cy: y, r: size,
-      fill: theme.text,
-      opacity: opacity,
-      style: `animation: iconFloat 4s ease-in-out ${delay}s infinite;`,
+  const traceColor = isDark ? '#7892BE' : '#7386A5';
+  const traces = [
+    'M910 62H1034V105H1095',
+    'M1000 151H1094V193H1218',
+    'M940 339H1054V304H1172',
+    'M1141 62V88H1222',
+    'M1094 193V226H1160',
+  ];
+  traces.forEach((path, i) => {
+    inner += el('path', {
+      d: path,
+      fill: 'none',
+      stroke: traceColor,
+      'stroke-width': 1,
+      opacity: isDark ? 0.25 : 0.2,
+      style: `animation: fadeIn 0.7s ease-out ${0.35 + i * 0.08}s both;`,
     });
-  }
+  });
+  [[1034, 105], [1094, 193], [1054, 304], [1141, 88], [1160, 226]].forEach(([cx, cy], i) => {
+    inner += el('circle', {
+      cx, cy, r: 3,
+      fill: 'url(#accentGradient)',
+      opacity: isDark ? 0.72 : 0.6,
+      style: `animation: scaleIn 0.4s ease-out ${0.5 + i * 0.08}s both;`,
+    });
+  });
 
   // Avatar area - left side
   const avatarX = padding;
@@ -276,29 +277,29 @@ export async function headerCard(data, config, themeName = 'light') {
     style: 'animation: fadeInUp 0.8s ease-out 0.2s both, ringBreatheAvatar 3s ease-in-out 1s infinite; filter: url(#glow);',
   });
 
-  // Avatar placeholder (circle with initials)
+  const avatarBase64 = readFileSync(join(PROJECT_ROOT, config.photo)).toString('base64');
+  inner += el('clipPath', { id: 'avatarClip' },
+    el('circle', { cx: avatarX + avatarR, cy: avatarY, r: avatarR }),
+  );
+  inner += el('image', {
+    x: avatarX,
+    y: avatarY - avatarR,
+    width: avatarR * 2,
+    height: avatarR * 2,
+    href: `data:image/png;base64,${avatarBase64}`,
+    'clip-path': 'url(#avatarClip)',
+    preserveAspectRatio: 'xMidYMid slice',
+    style: 'animation: scaleIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both; filter: url(#softShadow);',
+  });
   inner += el('circle', {
     cx: avatarX + avatarR,
     cy: avatarY,
     r: avatarR,
-    fill: 'url(#cardGradient)',
-    stroke: theme.border,
-    'stroke-width': 2,
-    style: 'animation: fadeInUp 0.8s ease-out 0.3s both; filter: url(#softShadow);',
+    fill: 'none',
+    stroke: theme.card || theme.bg,
+    'stroke-width': 3,
+    style: 'animation: fadeIn 0.6s ease-out 0.55s both;',
   });
-
-  // Initials in avatar
-  inner += el('text', {
-    x: avatarX + avatarR,
-    y: avatarY + 12,
-    'font-family': 'JetBrains Mono',
-    'font-size': 48,
-    fill: theme.text,
-    'text-anchor': 'middle',
-    'dominant-baseline': 'middle',
-    'font-weight': 700,
-    style: 'animation: fadeInUp 0.8s ease-out 0.4s both;',
-  }, 'SEB');
 
   // Content area - right of avatar
   const contentX = avatarX + avatarR * 2 + 50;
@@ -545,7 +546,7 @@ export async function aboutCard(data, config, themeName = 'light') {
 // 3. Stack Card - 630x420 (half-width)
 // Modern grid of technology cards with official icons
 // ============================================================
-export async function stackCard(data, config, themeName = 'light') {
+export async function stackCard(_data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 450;
@@ -564,6 +565,8 @@ export async function stackCard(data, config, themeName = 'light') {
     'cplusplus': 'siCplusplus', 'c++': 'siCplusplus',
     'csharp': 'siDotnet', 'c#': 'siDotnet', 'dotnet': 'siDotnet',
   };
+  const skillLevels = new Set(config.stack.map(item => item.level));
+  const sharedLevel = skillLevels.size === 1 ? [...skillLevels][0] : null;
 
   let inner = '';
   inner += getGradients(themeName);
@@ -584,23 +587,52 @@ export async function stackCard(data, config, themeName = 'light') {
     x: padding,
     y: 70,
     'font-family': 'JetBrains Mono',
-    'font-size': 12,
+    'font-size': 13,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `${config.stack.length} technologies • ${config.stack.filter(s => s.level === 'advanced').length} advanced`);
+  }, `${config.stack.length} technologies in my current stack`);
+
+  if (sharedLevel) {
+    const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
+    const levelColor = levelColors[sharedLevel] || theme.secondary;
+    const badgeWidth = 154;
+    const badgeX = width - padding - badgeWidth;
+    inner += el('rect', {
+      x: badgeX,
+      y: 23,
+      width: badgeWidth,
+      height: 28,
+      rx: 14,
+      fill: theme.card || theme.bg,
+      stroke: levelColor,
+      'stroke-width': 1,
+      style: 'animation: scaleIn 0.4s ease-out 0.25s both;',
+    });
+    inner += el('text', {
+      x: badgeX + badgeWidth / 2,
+      y: 42,
+      'font-family': 'JetBrains Mono',
+      'font-size': 11,
+      fill: levelColor,
+      'text-anchor': 'middle',
+      'font-weight': 700,
+      style: 'animation: fadeIn 0.4s ease-out 0.35s both;',
+    }, sharedLevel.toUpperCase());
+  }
 
   // Grid layout
-  const cols = 4;
-  const rows = 3;
-  const tileW = (width - padding * 2 - (cols - 1) * 16) / cols;
-  const tileH = (height - 100 - (rows - 1) * 16) / rows;
+  const cols = 3;
+  const rows = Math.ceil(config.stack.length / cols);
+  const gap = 12;
+  const tileW = (width - padding * 2 - (cols - 1) * gap) / cols;
+  const tileH = (height - 100 - (rows - 1) * gap) / rows;
   const startY = 95;
 
   config.stack.forEach((item, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
-    const x = padding + col * (tileW + 16);
-    const y = startY + row * (tileH + 16);
+    const x = padding + col * (tileW + gap);
+    const y = startY + row * (tileH + gap);
     const delay = 0.15 + i * 0.06;
     const langColor = getLanguageColor(item.name);
 
@@ -609,7 +641,7 @@ export async function stackCard(data, config, themeName = 'light') {
       x, y,
       width: tileW,
       height: tileH,
-      rx: 16, ry: 16,
+      rx: 12, ry: 12,
       fill: theme.card || theme.bg,
       stroke: theme.border,
       'stroke-width': 1,
@@ -635,9 +667,9 @@ export async function stackCard(data, config, themeName = 'light') {
     } else if (iconKey) {
       iconPath = getIconPath(si, iconKey);
     }
-    const iconSize = 40;
+    const iconSize = 38;
     const iconX = x + (tileW - iconSize) / 2;
-    const iconY = y + 20;
+    const iconY = y + 12;
 
     if (iconPath) {
       inner += el('g', {
@@ -651,7 +683,7 @@ export async function stackCard(data, config, themeName = 'light') {
       // Fallback: first letter
       inner += el('text', {
         x: x + tileW / 2,
-        y: y + 45,
+        y: y + 42,
         'font-family': 'JetBrains Mono',
         'font-size': 28,
         fill: langColor,
@@ -664,42 +696,32 @@ export async function stackCard(data, config, themeName = 'light') {
     // Name
     inner += el('text', {
       x: x + tileW / 2,
-      y: y + tileH - 18,
+      y: y + tileH - 12,
       'font-family': 'JetBrains Mono',
-      'font-size': 13,
+      'font-size': 14,
       fill: theme.text,
       'text-anchor': 'middle',
       'font-weight': 500,
       style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15}s both;`,
     }, item.name);
 
-    // Level badge
-    const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
-    const levelColor = levelColors[item.level] || levelColors.intermediate;
-    inner += el('g', {
-      transform: `translate(${x + tileW - 8}, ${y + 8})`,
-      style: `animation: scaleIn 0.3s ease-out ${delay + 0.3}s both;`,
-    }, `
-      <rect x="-36" y="0" width="36" height="18" rx="9" fill="${levelColor}" opacity="0.2" />
-      <text x="-18" y="12" font-family="JetBrains Mono" font-size="9" fill="${levelColor}" text-anchor="middle" font-weight="600">${item.level.toUpperCase()}</text>
-    `);
+    if (!sharedLevel) {
+      const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
+      const levelColor = levelColors[item.level] || theme.secondary;
+      const levelText = item.level.toUpperCase();
+      const badgeWidth = Math.max(54, levelText.length * 6 + 14);
+      inner += el('g', {
+        transform: `translate(${x + tileW - badgeWidth - 8}, ${y + 8})`,
+        style: `animation: scaleIn 0.3s ease-out ${delay + 0.3}s both;`,
+      }, `
+        <rect width="${badgeWidth}" height="18" rx="9" fill="${levelColor}" opacity="0.16" />
+        <text x="${badgeWidth / 2}" y="12" font-family="JetBrains Mono" font-size="9" fill="${levelColor}" text-anchor="middle" font-weight="600">${levelText}</text>
+      `);
+    }
   });
 
-  // Sample data label
-  if (data.sample) {
-    inner += el('text', {
-      x: width - padding,
-      y: height - 15,
-      'font-family': 'JetBrains Mono',
-      'font-size': 11,
-      fill: theme.secondary,
-      'text-anchor': 'end',
-      opacity: 0.6,
-    }, 'Sample data');
-  }
-
   const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
-  const subsetText = config.stack.map(s => s.name).join(' ') + ' tech stack';
+  const subsetText = config.stack.map(s => `${s.name} ${s.level.toUpperCase()}`).join(' ') + ' tech stack';
   return embedFont(svg, subsetText, theme);
 }
 
@@ -907,7 +929,7 @@ export async function languagesCard(data, config, themeName = 'light') {
     'font-size': 12,
     fill: theme.secondary,
     style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `All ${langData.length} languages • ${total.toLocaleString()} bytes`);
+  }, `All ${langData.length} languages • ${total.toLocaleString()} bytes${data.sample ? ' • Sample data' : ''}`);
 
   // Language rows
   const rowH = 30;
@@ -999,19 +1021,6 @@ export async function languagesCard(data, config, themeName = 'light') {
       style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15}s both;`,
     }, `${lang.pct}%`);
   });
-
-  // Sample data label
-  if (data.sample) {
-    inner += el('text', {
-      x: width - padding,
-      y: height - 15,
-      'font-family': 'JetBrains Mono',
-      'font-size': 11,
-      fill: theme.secondary,
-      'text-anchor': 'end',
-      opacity: 0.6,
-    }, 'Sample data');
-  }
 
   const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
   const subsetText = langData.map(l => l.name + ' ' + l.pct).join(' ');
@@ -1270,145 +1279,135 @@ export function streakCard(data, config, themeName = 'light') {
 export function projectsCard(index, data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
-  const height = 420;
+  const height = 300;
   const padding = 24;
   const isDark = themeName === 'dark';
-
-  const projects = config.projects;
+  const proj = config.projects[index];
+  if (!proj) {
+    throw new RangeError(`Project index ${index} is outside the configured project list`);
+  }
 
   let inner = '';
   inner += getGradients(themeName);
+  const delay = 0.15;
+  const langColor = getLanguageColor(proj.language);
+  const panelFill = isDark ? '#101A30' : '#EEF3FB';
+  const artX = 404;
+  const artY = 76;
+  const artW = 202;
+  const artH = 174;
 
-  // Header
-  inner += el('text', {
-    x: padding,
-    y: 44,
-    'font-family': 'JetBrains Mono',
-    'font-size': 22,
-    fill: theme.text,
-    'font-weight': 600,
-    style: 'animation: fadeInUp 0.5s ease-out 0.1s both;',
-  }, 'Featured Projects');
-
-  inner += el('text', {
-    x: padding,
-    y: 70,
-    'font-family': 'JetBrains Mono',
-    'font-size': 12,
-    fill: theme.secondary,
-    style: 'animation: fadeInUp 0.5s ease-out 0.2s both;',
-  }, `${projects.length} repositories • open links in README`);
-
-  // 2x2 grid
-  const cardW = (width - padding * 2 - 16) / 2;
-  const cardH = (height - 100 - 16) / 2;
-
-  projects.forEach((proj, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const x = padding + col * (cardW + 16);
-    const y = 95 + row * (cardH + 16);
-    const delay = 0.15 + i * 0.1;
-    const langColor = getLanguageColor(proj.language);
-
-    // Card background
-    inner += el('rect', {
-      x, y,
-      width: cardW,
-      height: cardH,
-      rx: 16, ry: 16,
-      fill: theme.card || theme.bg,
-      stroke: theme.border,
-      'stroke-width': 1,
-      filter: 'url(#softShadow)',
-      style: `animation: scaleIn 0.4s ease-out ${delay}s both;`,
-    });
-
-    // Language color accent top bar
-    inner += el('rect', {
-      x, y,
-      width: cardW,
-      height: 4,
-      rx: 16, ry: 0,
-      fill: langColor,
-      style: `animation: fadeIn 0.6s ease-out ${delay + 0.2}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
-    });
-
-    let textY = y + 30;
-
-    // Project name
-    inner += el('text', {
-      x: x + 20,
-      y: textY,
-      'font-family': 'JetBrains Mono',
-      'font-size': 16,
-      fill: theme.text,
-      'font-weight': 600,
-      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.1}s both;`,
-    }, proj.name);
-    textY += 28;
-
-    // Description (wrapped)
-    const descLines = wrapText(proj.description, cardW - 40, 12);
-    descLines.slice(0, 3).forEach((line, li) => {
-      inner += el('text', {
-        x: x + 20,
-        y: textY,
-        'font-family': 'JetBrains Mono',
-        'font-size': 12,
-        fill: theme.secondary,
-        style: `animation: fadeInUp 0.4s ease-out ${delay + 0.15 + li * 0.05}s both;`,
-      }, line);
-      textY += 18;
-    });
-    textY += 12;
-
-    // Language badge
-    inner += el('g', {
-      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.3}s both;`,
-    }, `
-      <circle cx="${x + 20 + 6}" cy="${textY - 4}" r="6" fill="${langColor}" />
-      <text x="${x + 40}" y="${textY + 3}" font-family="JetBrains Mono" font-size="11" fill="${theme.text}" font-weight="500">${proj.language}</text>
-    `);
-    textY += 24;
-
-    // Tags
-    const tagsText = proj.tags.slice(0, 3).join(' · ');
-    inner += el('text', {
-      x: x + 20,
-      y: textY,
-      'font-family': 'JetBrains Mono',
-      'font-size': 10,
-      fill: theme.secondary,
-      opacity: 0.8,
-      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.35}s both;`,
-    }, tagsText);
-
-    // Link indicator
-    inner += el('g', {
-      transform: `translate(${x + cardW - 50}, ${y + cardH - 40})`,
-      style: `animation: fadeIn 0.4s ease-out ${delay + 0.4}s both; opacity: 0.6;`,
-    }, `
-      <rect x="0" y="0" width="40" height="40" rx="8" fill="${theme.border}" />
-      <path d="M10 20 L18 28 L30 12" stroke="${theme.text}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-    `);
+  inner += el('rect', {
+    x: 14, y: 14, width: width - 28, height: height - 28, rx: 18,
+    fill: theme.card || theme.bg, stroke: theme.border, 'stroke-width': 1,
+    filter: 'url(#softShadow)',
+    style: `animation: fadeInUp 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}s both;`,
+  });
+  inner += el('path', {
+    d: `M${artX - 18} 28H${width - 34}Q${width - 18} 28 ${width - 18} 44V${height - 44}Q${width - 18} ${height - 28} ${width - 34} ${height - 28}H${artX - 18}Z`,
+    fill: panelFill,
+    style: `animation: fadeIn 0.6s ease-out ${delay + 0.12}s both;`,
+  });
+  inner += el('rect', {
+    x: 14, y: 14, width: width - 28, height: 3, rx: 2,
+    fill: 'url(#accentGradient)',
+    style: `animation: barGrow 0.8s ease-out ${delay + 0.12}s both;`,
   });
 
-  // Sample data label
-  if (data.sample) {
+  inner += el('text', {
+    x: padding, y: 47, 'font-family': 'JetBrains Mono', 'font-size': 10,
+    fill: theme.secondary, 'font-weight': 600, 'letter-spacing': 1.2,
+    style: `animation: fadeIn 0.4s ease-out ${delay + 0.16}s both;`,
+  }, `FEATURED BUILD  /  ${String(index + 1).padStart(2, '0')}`);
+  inner += el('text', {
+    x: padding, y: 91, 'font-family': 'JetBrains Mono', 'font-size': 23,
+    fill: theme.text, 'font-weight': 700,
+    style: `animation: fadeInUp 0.45s ease-out ${delay + 0.2}s both;`,
+  }, proj.name);
+  inner += el('circle', {
+    cx: padding + 6, cy: 119, r: 5, fill: langColor,
+    style: `animation: scaleIn 0.35s ease-out ${delay + 0.26}s both;`,
+  });
+  inner += el('text', {
+    x: padding + 20, y: 123, 'font-family': 'JetBrains Mono', 'font-size': 12,
+    fill: theme.secondary, 'font-weight': 500,
+    style: `animation: fadeInUp 0.4s ease-out ${delay + 0.24}s both;`,
+  }, proj.language);
+
+  const descLines = wrapText(proj.description, 340, 13).slice(0, 3);
+  descLines.forEach((line, lineIndex) => {
     inner += el('text', {
-      x: width - padding,
-      y: height - 15,
-      'font-family': 'JetBrains Mono',
-      'font-size': 11,
+      x: padding, y: 158 + lineIndex * 20,
+      'font-family': 'JetBrains Mono', 'font-size': 12,
       fill: theme.secondary,
-      'text-anchor': 'end',
-      opacity: 0.6,
-    }, 'Sample data');
+      style: `animation: fadeInUp 0.4s ease-out ${delay + 0.3 + lineIndex * 0.06}s both;`,
+    }, line);
+  });
+
+  let tagX = padding;
+  proj.tags.slice(0, 3).forEach((tag, tagIndex) => {
+    const tagW = Math.min(96, tag.length * 7 + 20);
+    inner += el('g', {
+      style: `animation: scaleIn 0.35s ease-out ${delay + 0.42 + tagIndex * 0.06}s both;`,
+    }, `
+      <rect x="${tagX}" y="218" width="${tagW}" height="22" rx="11" fill="${langColor}" opacity="0.12" />
+      <text x="${tagX + tagW / 2}" y="233" font-family="JetBrains Mono" font-size="9" fill="${langColor}" text-anchor="middle" font-weight="600">${tag}</text>
+    `);
+    tagX += tagW + 8;
+  });
+
+  inner += el('text', {
+    x: padding, y: 270, 'font-family': 'JetBrains Mono', 'font-size': 10,
+    fill: theme.secondary, 'font-weight': 600, 'letter-spacing': 1.1,
+    style: `animation: fadeIn 0.45s ease-out ${delay + 0.56}s both;`,
+  }, 'OPEN REPOSITORY  ↗');
+
+  inner += el('rect', {
+    x: artX, y: artY, width: artW, height: artH, rx: 14,
+    fill: isDark ? '#0B1020' : '#F8FAFE',
+    stroke: theme.border, 'stroke-width': 1,
+    style: `animation: scaleIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay + 0.18}s both;`,
+  });
+  inner += el('text', {
+    x: artX + 16, y: artY + 22, 'font-family': 'JetBrains Mono', 'font-size': 9,
+    fill: theme.secondary, 'letter-spacing': 1,
+    style: `animation: fadeIn 0.4s ease-out ${delay + 0.36}s both;`,
+  }, ['PIXEL / RUN', 'COURSE / HUB', 'EDITORIAL / WEB', 'CAFE / STUDIO'][index] || 'PROJECT / LAB');
+
+  const cx = artX + artW / 2;
+  const cy = artY + 105;
+  const artStyle = `animation: scaleIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay + 0.3}s both;`;
+  if (index === 0) {
+    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 24, fill: '#7468FF', opacity: 0.2, style: artStyle });
+    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 13, fill: '#7468FF', opacity: 0.55, style: artStyle });
+    inner += el('path', { d: `M${artX + 18} ${cy + 30}H${artX + 184}`, stroke: theme.border, 'stroke-width': 2, 'stroke-dasharray': '4 5' });
+    inner += el('path', { d: `M${cx - 37} ${cy + 20}l10 -18 10 18h-7v12h-7z`, fill: '#28C8F6', style: artStyle });
+    inner += el('rect', { x: cx + 58, y: cy + 10, width: 14, height: 24, rx: 3, fill: '#F0883E', style: artStyle });
+    inner += el('circle', { cx: artX + 30, cy: cy - 12, r: 2, fill: '#F7C948' });
+    inner += el('circle', { cx: artX + 78, cy: cy - 31, r: 2, fill: '#28C8F6' });
+  } else if (index === 1) {
+    inner += el('rect', { x: artX + 21, y: cy - 34, width: 150, height: 91, rx: 9, fill: panelFill, stroke: theme.border });
+    inner += el('circle', { cx: artX + 40, cy: cy - 13, r: 8, fill: '#7468FF', opacity: 0.85, style: artStyle });
+    inner += el('rect', { x: artX + 56, y: cy - 19, width: 75, height: 6, rx: 3, fill: theme.secondary, opacity: 0.65 });
+    inner += el('rect', { x: artX + 56, y: cy - 8, width: 54, height: 4, rx: 2, fill: theme.secondary, opacity: 0.35 });
+    [0, 1, 2].forEach((row) => {
+      inner += el('rect', { x: artX + 31, y: cy + row * 19 + 6, width: 128, height: 12, rx: 4, fill: isDark ? '#1A2944' : '#DFE8F7' });
+      inner += el('rect', { x: artX + 39, y: cy + row * 19 + 10, width: 42 + row * 12, height: 4, rx: 2, fill: row === 0 ? '#28C8F6' : '#7468FF', opacity: 0.85, style: artStyle });
+    });
+  } else if (index === 2) {
+    inner += el('rect', { x: artX + 26, y: cy - 41, width: 102, height: 123, rx: 5, fill: panelFill, stroke: theme.border, transform: `rotate(-8 ${artX + 77} ${cy + 20})` });
+    inner += el('rect', { x: artX + 78, y: cy - 31, width: 98, height: 123, rx: 5, fill: isDark ? '#18243B' : '#E5ECF8', stroke: theme.border, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
+    inner += el('rect', { x: artX + 97, y: cy - 12, width: 57, height: 42, rx: 3, fill: '#7468FF', opacity: 0.7, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
+    inner += el('path', { d: `M${artX + 100} ${cy + 42}h50m-50 10h42m-42 10h48`, stroke: theme.secondary, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55, transform: `rotate(7 ${artX + 127} ${cy + 20})` });
+  } else {
+    inner += el('path', { d: `M${cx - 37} ${cy - 22}h74l-7 58q-2 17-30 17t-30-17z`, fill: panelFill, stroke: '#28C8F6', 'stroke-width': 2, style: artStyle });
+    inner += el('path', { d: `M${cx + 37} ${cy - 8}h12q17 0 12 20-3 13-21 13`, fill: 'none', stroke: '#28C8F6', 'stroke-width': 5, 'stroke-linecap': 'round', style: artStyle });
+    inner += el('path', { d: `M${cx - 14} ${cy - 40}q-10 -12 0 -21m14 21q-10 -12 0 -21m14 21q-10 -12 0 -21`, fill: 'none', stroke: '#7468FF', 'stroke-width': 3, 'stroke-linecap': 'round', style: artStyle });
+    inner += el('path', { d: `M${cx - 30} ${cy + 13}h60`, stroke: '#28C8F6', 'stroke-width': 2, opacity: 0.5 });
   }
 
   const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
-  const subsetText = projects.map(p => p.name + ' ' + p.language).join(' ');
+  const subsetText = `${proj.name} ${proj.language} ${proj.description} ${proj.tags.join(' ')} FEATURED BUILD OPEN REPOSITORY PROJECT`;
   return embedFont(svg, subsetText, theme);
 }
 
@@ -1717,7 +1716,11 @@ export async function main() {
     { name: 'stack', fn: stackCard, args: [data, config] },
     { name: 'languages', fn: languagesCard, args: [data, config] },
     { name: 'streak', fn: streakCard, args: [data, config] },
-    { name: 'projects', fn: projectsCard, args: [0, data, config] },
+    ...config.projects.map((project, index) => ({
+      name: `project-${index}`,
+      fn: projectsCard,
+      args: [index, data, config],
+    })),
     { name: 'links', fn: linksCard, args: [0, data, config] },
     { name: 'footer', fn: footerCard, args: [data, config] },
   ];

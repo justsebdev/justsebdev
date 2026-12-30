@@ -60,7 +60,7 @@
 </details>
 
 <details>
-  <summary>Full tech stack and skill levels</summary>
+  <summary>Tech stack · all 12 are intermediate</summary>
   <br />
   <p align="center">
     <picture>
@@ -72,38 +72,42 @@
 
 ## Projects
 
-<p align="center"><sub>Choose a project to open its repository.</sub></p>
+<p align="center"><sub>Four builds, each with its own visual card. Select a card to open the repository.</sub></p>
 
 <table align="center" width="100%">
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/justsebdev/Alien-Run" title="Open the Alien-Run repository">
-        <strong>Alien-Run ↗</strong><br />
-        First-year activity game: pilot a runner dodging alien obstacles.<br /><br />
-        <sub>Python · pygame · game</sub>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-0-dark.svg" />
+          <img src="./profile/cards/project-0-light.svg" alt="Alien-Run — a Python arcade game project card" width="100%" />
+        </picture>
       </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/justsebdev/server_LMS" title="Open the server_LMS repository">
-        <strong>server_LMS ↗</strong><br />
-        Server-side learning management system for course tracking.<br /><br />
-        <sub>JavaScript · node · backend · lms</sub>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg" />
+          <img src="./profile/cards/project-1-light.svg" alt="server_LMS — a learning management system project card" width="100%" />
+        </picture>
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/justsebdev/ICT_RWSWEBSITE" title="Open the ICT_RWSWEBSITE repository">
-        <strong>ICT_RWSWEBSITE ↗</strong><br />
-        Magazine overview site for the ICT radio and web station.<br /><br />
-        <sub>CSS · web · magazine · css</sub>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg" />
+          <img src="./profile/cards/project-2-light.svg" alt="ICT_RWSWEBSITE — a digital magazine project card" width="100%" />
+        </picture>
       </a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/justsebdev/Cafe_Website" title="Open the Cafe_Website repository">
-        <strong>Cafe_Website ↗</strong><br />
-        Landing page for a neighborhood cafe menu and reservations.<br /><br />
-        <sub>HTML · html · landing · design</sub>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg" />
+          <img src="./profile/cards/project-3-light.svg" alt="Cafe_Website — a cafe landing page project card" width="100%" />
+        </picture>
       </a>
     </td>
   </tr>
