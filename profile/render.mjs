@@ -165,15 +165,16 @@ function getSubsetText(config, data, cardType) {
 }
 
 // Cached simple-icons module (loaded lazily once)
-let simpleIconsCache = null;
-async function loadSimpleIcons() {
-  if (simpleIconsCache !== null) return simpleIconsCache;
-  try {
-    simpleIconsCache = await import('simple-icons');
-  } catch {
-    simpleIconsCache = {};
+let simpleIconsModule = null;
+async function getSimpleIcons() {
+  if (simpleIconsModule === null) {
+    try {
+      simpleIconsModule = await import('simple-icons');
+    } catch {
+      simpleIconsModule = {};
+    }
   }
-  return simpleIconsCache;
+  return simpleIconsModule;
 }
 
 // ============================================================
@@ -433,8 +434,8 @@ export async function stackCard(data, config, themeName = 'light') {
   }, 'Stack');
 
   // Load simple-icons (cached at module level)
-  const simpleIconsModule = simpleIconsCache || (await import('simple-icons'));
-  const simpleIcons = simpleIconsModule || {};
+  const { simpleIcons } = await getSimpleIcons();
+  const si = simpleIcons || {};
 
   const ICON_MAP = {
     'html5': 'siHtml5', 'css': 'siCss3', 'css3': 'siCss3',
@@ -449,7 +450,7 @@ export async function stackCard(data, config, themeName = 'light') {
   function getIconPath(slug) {
     const key = ICON_MAP[slug.toLowerCase()];
     if (!key) return null;
-    const icon = simpleIcons[key];
+    const icon = si[key];
     if (!icon || !icon.svg) return null;
     const pathMatch = icon.svg.match(/<path[^>]*d="([^"]*)"/);
     return pathMatch ? pathMatch[1] : null;
@@ -665,9 +666,9 @@ export function statsCard(data, config, themeName = 'light') {
 
 // ============================================================
 // 5. Languages Card - 630x420 (half-width)
-// 10x10 grid (100 squares = 1% each)
+// 10x10 grid (100 squares = 1% each) with language icons
 // ============================================================
-export function languagesCard(data, config, themeName = 'light') {
+export async function languagesCard(data, config, themeName = 'light') {
   const theme = themes[themeName];
   const width = 630;
   const height = 420;
@@ -687,6 +688,62 @@ export function languagesCard(data, config, themeName = 'light') {
   const startX = (width - gridWidth) / 2;
   const startY = 80;
 
+  // Get simple-icons icons for languages
+  const { simpleIcons } = await getSimpleIcons();
+  const si = simpleIcons || {};
+
+  const LANG_ICON_MAP = {
+    'javascript': 'siJavascript',
+    'typescipt': 'siTypescript',
+    'typescript': 'siTypescript',
+    'python': 'siPython',
+    'rust': 'siRust',
+    'java': 'siJava',
+    'cplusplus': 'siCplusplus',
+    'c++': 'siCplusplus',
+    'c': 'siC',
+    'css': 'siCss3',
+    'css3': 'siCss3',
+    'html': 'siHtml5',
+    'html5': 'siHtml5',
+    'sql': 'siMysql',
+    'mysql': 'siMysql',
+    'go': 'siGolang',
+    'kotlin': 'siKotlint',
+    'swift': 'siSwift',
+    'dart': 'siDart',
+    'php': 'siPhp',
+    'ruby': 'siRuby',
+    'csharp': 'siCsharp',
+    'c#': 'siCsharp',
+    'scala': 'siScala',
+    'kotlin': 'siKotlint',
+    'dart': 'siDart',
+    'yaml': 'siYaml',
+    'json': 'siJson',
+    'markdown': 'siMarkdown',
+    'docker': 'siDocker',
+    'kubernetes': 'siKali',
+    'git': 'siGit',
+    'react': 'siReact',
+    'nodejs': 'siNodejs',
+    'nextjs': 'siNextdotjs',
+    'vue': 'siVue',
+    'angular': 'siAngular',
+    'svelte': 'siSvelte',
+    'tailwindcss': 'siTailwindcss',
+    'tailwind': 'siTailwindcss',
+  };
+
+  function getIconPath(langName) {
+    const key = LANG_ICON_MAP[langName.toLowerCase()];
+    if (!key) return null;
+    const icon = si[key];
+    if (!icon || !icon.svg) return null;
+    const pathMatch = icon.svg.match(/<path[^>]*d="([^"]*)"/);
+    return pathMatch ? pathMatch[1] : null;
+  }
+
   let inner = '';
 
   // Header
@@ -699,7 +756,7 @@ export function languagesCard(data, config, themeName = 'light') {
     'font-weight': 500,
   }, 'Languages');
 
-  // Build grid - fill row by row
+  // Build grid - fill row by row with language colors
   let squareIndex = 0;
 
   for (let row = 0; row < gridSize; row++) {
@@ -732,23 +789,39 @@ export function languagesCard(data, config, themeName = 'light') {
     }
   }
 
-  // Legend - all languages
+  // Legend - all languages with icons
   let legendY = startY + gridHeight + 20;
   langData.forEach((lang, i) => {
     const legendX = padding;
     const color = getSquareColor(Math.min(i, 4));
 
-    inner += el('rect', {
-      x: legendX,
-      y: legendY - 10,
-      width: 12,
-      height: 12,
-      fill: color,
-      rx: 2, ry: 2,
-    });
+    // Language icon (24x24 viewBox)
+    const iconPath = getIconPath(lang.name);
+    if (iconPath) {
+      inner += el('svg', {
+        x: legendX,
+        y: legendY - 14,
+        width: '24',
+        height: '24',
+        viewBox: '0 0 24 24',
+      }, el('path', {
+        d: iconPath,
+        fill: theme.text,
+      }));
+    } else {
+      // Fallback: colored square for languages without icon
+      inner += el('rect', {
+        x: legendX,
+        y: legendY - 10,
+        width: 12,
+        height: 12,
+        fill: color,
+        rx: 2, ry: 2,
+      });
+    }
 
     inner += el('text', {
-      x: legendX + 18,
+      x: legendX + 30,
       y: legendY,
       'font-family': 'JetBrains Mono',
       'font-size': 12,
@@ -1287,6 +1360,47 @@ export function footerCard(data, config, themeName = 'light') {
 }
 
 // ============================================================
+// 10. Divider Card - 1280x60
+// Simple dashed line with ALL CAPS text
+// ============================================================
+export function dividerCard(text, data, config, themeName = 'light') {
+  const theme = themes[themeName];
+  const width = 1280;
+  const height = 60;
+  const padding = 40;
+
+  const inner = el('g', {},
+    el('line', {
+      x1: padding,
+      y1: height / 2,
+      x2: width - padding,
+      y2: height / 2,
+      stroke: theme.border,
+      'stroke-width': 1,
+      'stroke-dasharray': '4,4',
+    }),
+    el('rect', {
+      x: width / 2 - 80,
+      y: height / 2 - 15,
+      width: 160,
+      height: 30,
+      fill: theme.bg,
+    }),
+    el('text', {
+      x: width / 2,
+      y: height / 2 + 5,
+      'font-family': 'JetBrains Mono',
+      'font-size': 14,
+      fill: theme.secondary,
+      'text-anchor': 'middle',
+      'font-weight': 600,
+    }, text.toUpperCase())
+  );
+
+  return cardShell(width, height, theme, inner);
+}
+
+// ============================================================
 // Main: generates all cards to profile/cards/
 // ============================================================
 export async function main() {
@@ -1300,8 +1414,8 @@ export async function main() {
   const cards = [
     { name: 'header', fn: headerCard, args: [data, config] },
     { name: 'about', fn: aboutCard, args: [data, config] },
-    { name: 'stack', fn: stackCard, args: [data, config] },
     { name: 'stats', fn: statsCard, args: [data, config] },
+    { name: 'stack', fn: stackCard, args: [data, config] },
     { name: 'languages', fn: languagesCard, args: [data, config] },
     { name: 'streak', fn: streakCard, args: [data, config] },
     { name: 'projects', fn: projectsCard, args: [0, data, config] },
