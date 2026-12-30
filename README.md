@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <img src="./profile/cards/now.svg" alt="Current focus: refactoring old projects, building new apps, and exploring Rust, React, and TypeScript" width="760" />
+</p>
+
+<p align="center">
   <a href="#about">About</a> ·
   <a href="#languages">Languages</a> ·
   <a href="#projects">Projects</a> ·
@@ -42,6 +46,17 @@
 <p align="center"><sub>Language icons from <a href="https://devicon.dev/">Devicon</a>.</sub></p>
 
 <details>
+  <summary>See the language breakdown of my repositories</summary>
+  <br />
+  <p align="center">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
+      <img src="./profile/cards/languages-light.svg" alt="GitHub language breakdown" width="630" />
+    </picture>
+  </p>
+</details>
+
+<details>
   <summary>Full tech stack and skill levels</summary>
   <br />
   <p align="center">
@@ -54,12 +69,42 @@
 
 ## Projects
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-dark.svg" />
-    <img src="./profile/cards/projects-light.svg" alt="Featured projects" width="630" />
-  </picture>
-</p>
+<p align="center"><sub>Choose a project to open its repository.</sub></p>
+
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/justsebdev/Alien-Run" title="Open the Alien-Run repository">
+        <strong>Alien-Run ↗</strong><br />
+        First-year activity game: pilot a runner dodging alien obstacles.<br /><br />
+        <sub>Python · pygame · game</sub>
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/justsebdev/server_LMS" title="Open the server_LMS repository">
+        <strong>server_LMS ↗</strong><br />
+        Server-side learning management system for course tracking.<br /><br />
+        <sub>JavaScript · node · backend · lms</sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/justsebdev/ICT_RWSWEBSITE" title="Open the ICT_RWSWEBSITE repository">
+        <strong>ICT_RWSWEBSITE ↗</strong><br />
+        Magazine overview site for the ICT radio and web station.<br /><br />
+        <sub>CSS · web · magazine · css</sub>
+      </a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/justsebdev/Cafe_Website" title="Open the Cafe_Website repository">
+        <strong>Cafe_Website ↗</strong><br />
+        Landing page for a neighborhood cafe menu and reservations.<br /><br />
+        <sub>HTML · html · landing · design</sub>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ## GitHub activity
 
@@ -70,10 +115,6 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg" />
       <img src="./profile/cards/stats-light.svg" alt="GitHub statistics" width="48%" />
-    </picture>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg" />
-      <img src="./profile/cards/languages-light.svg" alt="GitHub language breakdown" width="48%" />
     </picture>
   </p>
   <p align="center">
