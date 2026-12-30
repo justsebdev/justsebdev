@@ -174,13 +174,13 @@ function getGradients(themeName) {
   <!-- Main card gradient -->
   <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="${theme.card || theme.bg}" />
-    <stop offset="100%" stop-color="${isDark ? '#102439' : '#EFF5FA'}" />
+    <stop offset="100%" stop-color="${isDark ? '#1B211B' : '#F4F4F0'}" />
   </linearGradient>
 
   <!-- Accent gradient -->
   <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="${theme.accent || '#58745F'}" />
+    <stop offset="100%" stop-color="${theme.accentSoft || theme.accent || '#58745F'}" />
   </linearGradient>
 
   <!-- Text gradient for headlines -->
@@ -205,22 +205,17 @@ function getGradients(themeName) {
 
   <!-- Language icon gradient -->
   <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="${theme.accent || '#58745F'}" />
+    <stop offset="100%" stop-color="${theme.accentSoft || theme.accent || '#58745F'}" />
   </linearGradient>
 
   <!-- Stats bar gradient -->
   <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="${theme.accent || '#58745F'}" />
+    <stop offset="100%" stop-color="${theme.accentSoft || theme.accent || '#58745F'}" />
   </linearGradient>
-  <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M32 0H0V32" fill="none" stroke="${isDark ? '#9CB7E8' : '#60769A'}" stroke-width="0.7" opacity="0.16" />
-    <circle cx="0" cy="0" r="1" fill="${isDark ? '#9CB7E8' : '#60769A'}" opacity="0.2" />
-  </pattern>
 </defs>
-<rect width="100%" height="100%" fill="url(#techGrid)" opacity="${isDark ? '0.34' : '0.2'}" />
-<rect width="100%" height="3" fill="url(#accentGradient)" opacity="0.95" style="transform-origin:left; animation: barGrow 0.9s ease-out 0.1s both;" />
+<rect width="100%" height="2" fill="url(#accentGradient)" opacity="0.8" style="transform-origin:left; animation: barGrow 0.7s ease-out both;" />
 `;
 }
 
@@ -238,33 +233,6 @@ export async function headerCard(data, config, themeName = 'light') {
   let inner = '';
   inner += getGradients(themeName);
 
-  const traceColor = isDark ? '#7892BE' : '#7386A5';
-  const traces = [
-    'M910 62H1034V105H1095',
-    'M1000 151H1094V193H1218',
-    'M940 339H1054V304H1172',
-    'M1141 62V88H1222',
-    'M1094 193V226H1160',
-  ];
-  traces.forEach((path, i) => {
-    inner += el('path', {
-      d: path,
-      fill: 'none',
-      stroke: traceColor,
-      'stroke-width': 1,
-      opacity: isDark ? 0.25 : 0.2,
-      style: `animation: fadeIn 0.7s ease-out ${0.35 + i * 0.08}s both;`,
-    });
-  });
-  [[1034, 105], [1094, 193], [1054, 304], [1141, 88], [1160, 226]].forEach(([cx, cy], i) => {
-    inner += el('circle', {
-      cx, cy, r: 3,
-      fill: 'url(#accentGradient)',
-      opacity: isDark ? 0.72 : 0.6,
-      style: `animation: scaleIn 0.4s ease-out ${0.5 + i * 0.08}s both;`,
-    });
-  });
-
   // Avatar area - left side
   const avatarX = padding;
   const avatarY = height / 2;
@@ -276,11 +244,11 @@ export async function headerCard(data, config, themeName = 'light') {
     cy: avatarY,
     r: avatarR + 8,
     fill: 'none',
-    stroke: 'url(#accentGradient)',
-    'stroke-width': 4,
+    stroke: theme.accent,
+    'stroke-width': 3,
     'stroke-dasharray': 680,
     'stroke-dashoffset': 680,
-    style: 'animation: ringReveal 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both, ringBreatheAvatar 3s ease-in-out 1.3s infinite; filter: url(#glow);',
+    style: 'animation: ringReveal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;',
   });
 
   const avatarBase64 = readFileSync(join(PROJECT_ROOT, config.photo)).toString('base64');
@@ -346,9 +314,9 @@ export async function headerCard(data, config, themeName = 'light') {
 
   // Stats badges
   const badges = [
-    { label: `${data.counts.repos} Repos`, color: '#38BDF8' },
-    { label: `${data.counts.stars} Stars`, color: '#14B8A6' },
-    { label: `${data.counts.commits} Commits`, color: '#0F9D8A' },
+    { label: `${data.counts.repos} Repos`, color: theme.accent },
+    { label: `${data.counts.stars} Stars`, color: theme.accent },
+    { label: `${data.counts.commits} Commits`, color: theme.accent },
   ];
 
   badges.forEach((badge, i) => {
@@ -436,7 +404,7 @@ export async function aboutCard(data, config, themeName = 'light') {
     fill: isDark ? '#161B22' : '#EAEEF2',
   });
 
-  const lightColors = ['#FF5F57', '#FEBC2E', '#3FB950'];
+  const lightColors = [theme.secondary, theme.secondary, theme.secondary];
   lightColors.forEach((color, i) => {
     inner += el('circle', {
       cx: termX + 20 + i * 18,
@@ -504,10 +472,10 @@ export async function aboutCard(data, config, themeName = 'light') {
   }, '$ git status');
 
   const statusLines = [
-    { text: 'On branch main', color: '#3FB950' },
-    { text: 'HEAD -> main', color: '#38BDF8' },
+    { text: 'On branch main', color: theme.accent },
+    { text: 'HEAD -> main', color: theme.accent },
     { text: "Your branch is up to date with 'origin/main'.", color: theme.text },
-    { text: 'nothing to commit, working tree clean', color: '#3FB950' },
+    { text: 'nothing to commit, working tree clean', color: theme.accent },
   ];
   statusLines.forEach((line, i) => {
     inner += el('text', {
@@ -526,8 +494,8 @@ export async function aboutCard(data, config, themeName = 'light') {
     width: 10,
     height: 18,
     rx: 2,
-    fill: '#3FB950',
-    style: 'animation: accentPulse 1s steps(2, start) 1.3s infinite;',
+    fill: theme.accent,
+    style: 'animation: fadeIn 0.4s ease-out 1.3s both;',
   });
 
   // Sample data label
@@ -599,7 +567,7 @@ export async function stackCard(_data, config, themeName = 'light') {
   }, `${config.stack.length} technologies in my current stack`);
 
   if (sharedLevel) {
-    const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
+    const levelColors = { beginner: theme.accentSoft, intermediate: theme.accent, advanced: theme.secondary };
     const levelColor = levelColors[sharedLevel] || theme.secondary;
     const badgeWidth = 154;
     const badgeX = width - padding - badgeWidth;
@@ -640,7 +608,7 @@ export async function stackCard(_data, config, themeName = 'light') {
     const x = padding + col * (tileW + gap);
     const y = startY + row * (tileH + gap);
     const delay = 0.15 + i * 0.06;
-    const langColor = getLanguageColor(item.name);
+    const langColor = theme.accent;
 
     // Tile background
     inner += el('rect', {
@@ -662,7 +630,7 @@ export async function stackCard(_data, config, themeName = 'light') {
       height: 4,
       rx: 16, ry: 0,
       fill: langColor,
-      style: `animation: fadeIn 0.6s ease-out ${delay + 0.2}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
+      style: `animation: fadeIn 0.6s ease-out ${delay + 0.2}s both;`,
     });
 
     // Icon
@@ -680,7 +648,7 @@ export async function stackCard(_data, config, themeName = 'light') {
     if (iconPath) {
       inner += el('g', {
         transform: `translate(${iconX}, ${iconY}) scale(0.8)`,
-        style: `animation: iconFloat 3s ease-in-out ${delay + 0.5}s infinite;`,
+        style: `animation: scaleIn 0.4s ease-out ${delay + 0.25}s both;`,
       }, el('path', {
         d: iconPath,
         fill: langColor,
@@ -712,7 +680,7 @@ export async function stackCard(_data, config, themeName = 'light') {
     }, item.name);
 
     if (!sharedLevel) {
-      const levelColors = { beginner: '#D29922', intermediate: '#3FB950', advanced: '#F85149' };
+      const levelColors = { beginner: theme.accentSoft, intermediate: theme.accent, advanced: theme.secondary };
       const levelColor = levelColors[item.level] || theme.secondary;
       const levelText = item.level.toUpperCase();
       const badgeWidth = Math.max(54, levelText.length * 6 + 14);
@@ -742,12 +710,12 @@ export function statsCard(data, config, themeName = 'light') {
   const padding = 24;
 
   const stats = [
-    { label: 'Repositories', value: data.counts.repos, icon: 'repo', color: '#38BDF8', max: 100 },
-    { label: 'Stars Earned', value: data.counts.stars, icon: 'star', color: '#14B8A6', max: 500 },
-    { label: 'Commits', value: data.counts.commits, icon: 'commit', color: '#0F9D8A', max: 1000 },
-    { label: 'Pull Requests', value: data.counts.prs, icon: 'pr', color: '#2AAE9A', max: 200 },
-    { label: 'Issues', value: data.counts.issues, icon: 'issue', color: '#D29922', max: 100 },
-    { label: 'Contributions', value: data.contributions.total, icon: 'contrib', color: '#F0883E', max: 2000 },
+    { label: 'Repositories', value: data.counts.repos, icon: 'repo', color: theme.accent, max: 100 },
+    { label: 'Stars Earned', value: data.counts.stars, icon: 'star', color: theme.accent, max: 500 },
+    { label: 'Commits', value: data.counts.commits, icon: 'commit', color: theme.accent, max: 1000 },
+    { label: 'Pull Requests', value: data.counts.prs, icon: 'pr', color: theme.accent, max: 200 },
+    { label: 'Issues', value: data.counts.issues, icon: 'issue', color: theme.accent, max: 100 },
+    { label: 'Contributions', value: data.contributions.total, icon: 'contrib', color: theme.accent, max: 2000 },
   ];
 
   let inner = '';
@@ -814,7 +782,7 @@ export function statsCard(data, config, themeName = 'light') {
       height: cardH - 24,
       rx: 2,
       fill: stat.color,
-      style: `animation: fadeIn 0.4s ease-out ${delay + 0.1}s both, accentPulse 3s ease-in-out ${delay + 1}s infinite;`,
+      style: `animation: fadeIn 0.4s ease-out ${delay + 0.1}s both;`,
     });
 
     inner += el('circle', {
@@ -834,7 +802,7 @@ export function statsCard(data, config, themeName = 'light') {
       'stroke-dasharray': circumference,
       'stroke-dashoffset': offset,
       transform: `rotate(-90 ${cx} ${cy})`,
-      style: `animation: ${ringAnimation} 1s ease-out ${delay + 0.2}s both, ringBreatheSmall 3s ease-in-out ${delay + 1.3}s infinite;`,
+      style: `animation: ${ringAnimation} 1s ease-out ${delay + 0.2}s both;`,
     });
 
     inner += el('text', {
@@ -1171,9 +1139,9 @@ export function streakCard(data, config, themeName = 'light') {
     const inCurrentStreak = idx >= streakStartIdx && idx <= streakEndIdx && day.count > 0;
     const inLongestStreak = longestStart >= 0 && idx >= longestStart && idx <= longestEnd && day.count > 0;
     const outline = inCurrentStreak
-      ? (isDark ? '#38BDF8' : '#0284C7')
+      ? theme.accent
       : inLongestStreak
-        ? (isDark ? '#14B8A6' : '#0F9D8A')
+        ? theme.accentSoft
         : 'none';
     const delay = Math.min(idx * 0.002, 0.8);
     const isToday = idx === calendar.length - 1 && day.count > 0;
@@ -1189,7 +1157,7 @@ export function streakCard(data, config, themeName = 'light') {
       'data-date': day.date,
       'data-count': day.count,
       'aria-label': `${day.date}: ${day.count} contributions`,
-      style: `animation: scaleIn 0.2s ease-out ${delay}s both${isToday ? ', todayPulse 3s ease-in-out 1.5s infinite' : ''};`,
+      style: `animation: scaleIn 0.2s ease-out ${delay}s both${isToday ? ', todayPulse 0.8s ease-out 0.8s 2' : ''};`,
     });
   });
 
@@ -1225,8 +1193,8 @@ export function streakCard(data, config, themeName = 'light') {
   }, 'total contributions');
 
   [
-    { label: 'Current streak', value: `${currentStreak} days`, color: isDark ? '#38BDF8' : '#0284C7' },
-    { label: 'Longest streak', value: `${longestStreak} days`, color: isDark ? '#14B8A6' : '#0F9D8A' },
+    { label: 'Current streak', value: `${currentStreak} days`, color: theme.accent },
+    { label: 'Longest streak', value: `${longestStreak} days`, color: theme.accentSoft },
   ].forEach((stat, i) => {
     const y = 172 + i * 42;
     inner += el('rect', {
@@ -1296,8 +1264,8 @@ export function projectsCard(index, data, config, themeName = 'light') {
   let inner = '';
   inner += getGradients(themeName);
   const delay = 0.15;
-  const langColor = getLanguageColor(proj.language);
-  const panelFill = isDark ? '#101A30' : '#EEF3FB';
+  const langColor = theme.accent;
+  const panelFill = isDark ? '#1B211B' : '#F3F4EF';
   const artX = 404;
   const artY = 76;
   const artW = 202;
@@ -1370,7 +1338,7 @@ export function projectsCard(index, data, config, themeName = 'light') {
 
   inner += el('rect', {
     x: artX, y: artY, width: artW, height: artH, rx: 14,
-    fill: isDark ? '#0B1020' : '#F8FAFE',
+    fill: isDark ? '#141914' : '#FAFAF8',
     stroke: theme.border, 'stroke-width': 1,
     style: `animation: scaleIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay + 0.18}s both;`,
   });
@@ -1384,32 +1352,32 @@ export function projectsCard(index, data, config, themeName = 'light') {
   const cy = artY + 105;
   const artStyle = `animation: scaleIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay + 0.3}s both;`;
   if (index === 0) {
-    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 24, fill: '#14B8A6', opacity: 0.2, style: artStyle });
-    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 13, fill: '#14B8A6', opacity: 0.55, style: artStyle });
+    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 24, fill: theme.accent, opacity: 0.12, style: artStyle });
+    inner += el('circle', { cx: cx + 42, cy: cy - 25, r: 13, fill: theme.accent, opacity: 0.5, style: artStyle });
     inner += el('path', { d: `M${artX + 18} ${cy + 30}H${artX + 184}`, stroke: theme.border, 'stroke-width': 2, 'stroke-dasharray': '4 5' });
-    inner += el('path', { d: `M${cx - 37} ${cy + 20}l10 -18 10 18h-7v12h-7z`, fill: '#38BDF8', style: artStyle });
-    inner += el('rect', { x: cx + 58, y: cy + 10, width: 14, height: 24, rx: 3, fill: '#F0883E', style: artStyle });
+    inner += el('path', { d: `M${cx - 37} ${cy + 20}l10 -18 10 18h-7v12h-7z`, fill: theme.accent, style: artStyle });
+    inner += el('rect', { x: cx + 58, y: cy + 10, width: 14, height: 24, rx: 3, fill: theme.secondary, style: artStyle });
     inner += el('circle', { cx: artX + 30, cy: cy - 12, r: 2, fill: '#F7C948' });
-    inner += el('circle', { cx: artX + 78, cy: cy - 31, r: 2, fill: '#38BDF8' });
+    inner += el('circle', { cx: artX + 78, cy: cy - 31, r: 2, fill: theme.accent });
   } else if (index === 1) {
     inner += el('rect', { x: artX + 21, y: cy - 34, width: 150, height: 91, rx: 9, fill: panelFill, stroke: theme.border });
-    inner += el('circle', { cx: artX + 40, cy: cy - 13, r: 8, fill: '#14B8A6', opacity: 0.85, style: artStyle });
+    inner += el('circle', { cx: artX + 40, cy: cy - 13, r: 8, fill: theme.accent, opacity: 0.85, style: artStyle });
     inner += el('rect', { x: artX + 56, y: cy - 19, width: 75, height: 6, rx: 3, fill: theme.secondary, opacity: 0.65 });
     inner += el('rect', { x: artX + 56, y: cy - 8, width: 54, height: 4, rx: 2, fill: theme.secondary, opacity: 0.35 });
     [0, 1, 2].forEach((row) => {
-      inner += el('rect', { x: artX + 31, y: cy + row * 19 + 6, width: 128, height: 12, rx: 4, fill: isDark ? '#1A2944' : '#DFE8F7' });
-      inner += el('rect', { x: artX + 39, y: cy + row * 19 + 10, width: 42 + row * 12, height: 4, rx: 2, fill: row === 0 ? '#38BDF8' : '#14B8A6', opacity: 0.85, style: artStyle });
+      inner += el('rect', { x: artX + 31, y: cy + row * 19 + 6, width: 128, height: 12, rx: 4, fill: isDark ? '#303630' : '#E5E7E0' });
+      inner += el('rect', { x: artX + 39, y: cy + row * 19 + 10, width: 42 + row * 12, height: 4, rx: 2, fill: theme.accent, opacity: 0.85, style: artStyle });
     });
   } else if (index === 2) {
     inner += el('rect', { x: artX + 26, y: cy - 41, width: 102, height: 123, rx: 5, fill: panelFill, stroke: theme.border, transform: `rotate(-8 ${artX + 77} ${cy + 20})` });
-    inner += el('rect', { x: artX + 78, y: cy - 31, width: 98, height: 123, rx: 5, fill: isDark ? '#18243B' : '#E5ECF8', stroke: theme.border, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
-    inner += el('rect', { x: artX + 97, y: cy - 12, width: 57, height: 42, rx: 3, fill: '#14B8A6', opacity: 0.7, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
+    inner += el('rect', { x: artX + 78, y: cy - 31, width: 98, height: 123, rx: 5, fill: isDark ? '#252C25' : '#E9EBE4', stroke: theme.border, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
+    inner += el('rect', { x: artX + 97, y: cy - 12, width: 57, height: 42, rx: 3, fill: theme.accent, opacity: 0.55, transform: `rotate(7 ${artX + 127} ${cy + 20})`, style: artStyle });
     inner += el('path', { d: `M${artX + 100} ${cy + 42}h50m-50 10h42m-42 10h48`, stroke: theme.secondary, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.55, transform: `rotate(7 ${artX + 127} ${cy + 20})` });
   } else {
-    inner += el('path', { d: `M${cx - 37} ${cy - 22}h74l-7 58q-2 17-30 17t-30-17z`, fill: panelFill, stroke: '#38BDF8', 'stroke-width': 2, style: artStyle });
-    inner += el('path', { d: `M${cx + 37} ${cy - 8}h12q17 0 12 20-3 13-21 13`, fill: 'none', stroke: '#38BDF8', 'stroke-width': 5, 'stroke-linecap': 'round', style: artStyle });
-    inner += el('path', { d: `M${cx - 14} ${cy - 40}q-10 -12 0 -21m14 21q-10 -12 0 -21m14 21q-10 -12 0 -21`, fill: 'none', stroke: '#14B8A6', 'stroke-width': 3, 'stroke-linecap': 'round', style: artStyle });
-    inner += el('path', { d: `M${cx - 30} ${cy + 13}h60`, stroke: '#38BDF8', 'stroke-width': 2, opacity: 0.5 });
+    inner += el('path', { d: `M${cx - 37} ${cy - 22}h74l-7 58q-2 17-30 17t-30-17z`, fill: panelFill, stroke: theme.accent, 'stroke-width': 2, style: artStyle });
+    inner += el('path', { d: `M${cx + 37} ${cy - 8}h12q17 0 12 20-3 13-21 13`, fill: 'none', stroke: theme.accent, 'stroke-width': 4, 'stroke-linecap': 'round', style: artStyle });
+    inner += el('path', { d: `M${cx - 14} ${cy - 40}q-10 -12 0 -21m14 21q-10 -12 0 -21m14 21q-10 -12 0 -21`, fill: 'none', stroke: theme.secondary, 'stroke-width': 3, 'stroke-linecap': 'round', style: artStyle });
+    inner += el('path', { d: `M${cx - 30} ${cy + 13}h60`, stroke: theme.accent, 'stroke-width': 2, opacity: 0.5 });
   }
 
   const svg = cardShell(width, height, theme, inner + cardAnimationStyles());
@@ -1509,7 +1477,7 @@ export function linksCard(index, data, config, themeName = 'light') {
       width: 5, height: btnH,
       rx: 16, ry: 0,
       fill: platform.color,
-      style: `animation: fadeIn 0.5s ease-out ${delay + 0.1}s both, accentPulse 3.5s ease-in-out ${delay + 1}s infinite;`,
+      style: `animation: fadeIn 0.5s ease-out ${delay + 0.1}s both;`,
     });
 
     // Platform icon
@@ -1590,17 +1558,17 @@ export function contactCard(index, _data, config, themeName = 'light') {
 
   const contacts = {
     Email: {
-      color: '#38BDF8',
+      color: theme.accent,
       action: 'SEND EMAIL',
       icon: 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z',
     },
     GitHub: {
-      color: '#14B8A6',
+      color: theme.accent,
       action: 'VIEW GITHUB',
       icon: 'M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z',
     },
     LinkedIn: {
-      color: '#0F9D8A',
+      color: theme.accent,
       action: 'VIEW LINKEDIN',
       icon: 'M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z',
     },
@@ -1706,7 +1674,7 @@ export function footerCard(data, config, themeName = 'light') {
     y: cmdY + 40,
     'font-family': 'JetBrains Mono',
     'font-size': 14,
-    fill: '#3FB950',
+    fill: theme.accent,
     'text-anchor': 'middle',
     'font-weight': 500,
     style: 'animation: fadeInUp 0.6s ease-out 0.6s both;',
@@ -1727,7 +1695,7 @@ export function footerCard(data, config, themeName = 'light') {
       cx: x, cy: dotY, r: dotSize,
       fill: theme.text,
       opacity: 0.3,
-      style: `animation: scaleIn 0.3s ease-out ${delay}s both, pulse 2s ease-in-out ${delay + 1}s infinite;`,
+      style: `animation: scaleIn 0.3s ease-out ${delay}s both;`,
     });
   }
 

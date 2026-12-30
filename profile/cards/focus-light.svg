@@ -27,11 +27,11 @@
       .second, .third { opacity: 0; }
     }
   </style>
-  <rect x="1" y="1" width="758" height="86" rx="14" fill="#FBFDFF" stroke="#D8E3ED" />
-  <rect x="1" y="1" width="4" height="86" rx="2" fill="#38BDF8" />
-  <circle class="dot" cx="30" cy="31" r="4" fill="#14B8A6" />
-  <text x="43" y="35" fill="#60758A" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">CURRENT FOCUS</text>
-  <text class="first" x="30" y="67" fill="#122337" font-family="JetBrains Mono, monospace" font-size="20">Refactoring old projects</text>
-  <text class="second" x="30" y="67" fill="#122337" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Building new apps</text>
-  <text class="third" x="30" y="67" fill="#122337" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Exploring Rust, React &amp; TypeScript</text>
+  <rect x="1" y="1" width="758" height="86" rx="14" fill="#FFFFFF" stroke="#E2E4DE" />
+  <rect x="1" y="1" width="3" height="86" rx="1.5" fill="#58745F" />
+  <circle class="dot" cx="30" cy="31" r="4" fill="#58745F" />
+  <text x="43" y="35" fill="#70766D" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.5">CURRENT FOCUS</text>
+  <text class="first" x="30" y="67" fill="#252922" font-family="JetBrains Mono, monospace" font-size="20">Refactoring old projects</text>
+  <text class="second" x="30" y="67" fill="#252922" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Building new apps</text>
+  <text class="third" x="30" y="67" fill="#252922" font-family="JetBrains Mono, monospace" font-size="20" opacity="0">Exploring Rust, React &amp; TypeScript</text>
 </svg>

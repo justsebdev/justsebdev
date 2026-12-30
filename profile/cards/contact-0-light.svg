@@ -6,26 +6,26 @@
   font-display: swap;
   src: url(data:application/font/woff2;base64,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) format('woff2');
 }</style>
-<rect width="630" height="120" fill="#F5F8FC"></rect>
-<rect x="0" y="0" width="630" height="120" fill="none" stroke="#D8E3ED" stroke-width="1"></rect>
+<rect width="630" height="120" fill="#F7F7F4"></rect>
+<rect x="0" y="0" width="630" height="120" fill="none" stroke="#E2E4DE" stroke-width="1"></rect>
 
 <defs>
   <!-- Main card gradient -->
   <linearGradient id="cardGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#F5F8FC" />
-    <stop offset="100%" stop-color="#EFF5FA" />
+    <stop offset="0%" stop-color="#F7F7F4" />
+    <stop offset="100%" stop-color="#F4F4F0" />
   </linearGradient>
 
   <!-- Accent gradient -->
   <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="#58745F" />
+    <stop offset="100%" stop-color="#82927D" />
   </linearGradient>
 
   <!-- Text gradient for headlines -->
   <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#122337" />
-    <stop offset="100%" stop-color="#60758A" />
+    <stop offset="0%" stop-color="#252922" />
+    <stop offset="100%" stop-color="#70766D" />
   </linearGradient>
 
   <!-- Glow effect -->
@@ -44,23 +44,18 @@
 
   <!-- Language icon gradient -->
   <linearGradient id="langGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="#58745F" />
+    <stop offset="100%" stop-color="#82927D" />
   </linearGradient>
 
   <!-- Stats bar gradient -->
   <linearGradient id="statGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-    <stop offset="0%" stop-color="#38BDF8" />
-    <stop offset="100%" stop-color="#14B8A6" />
+    <stop offset="0%" stop-color="#58745F" />
+    <stop offset="100%" stop-color="#82927D" />
   </linearGradient>
-  <pattern id="techGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-    <path d="M32 0H0V32" fill="none" stroke="#60769A" stroke-width="0.7" opacity="0.16" />
-    <circle cx="0" cy="0" r="1" fill="#60769A" opacity="0.2" />
-  </pattern>
 </defs>
-<rect width="100%" height="100%" fill="url(#techGrid)" opacity="0.2" />
-<rect width="100%" height="3" fill="url(#accentGradient)" opacity="0.95" style="transform-origin:left; animation: barGrow 0.9s ease-out 0.1s both;" />
-<rect x="10" y="10" width="610" height="100" rx="18" fill="#F5F8FC" stroke="#D8E3ED" stroke-width="1" filter="url(#softShadow)" style="animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;"></rect><rect x="10" y="10" width="610" height="3" rx="2" fill="url(#accentGradient)" style="animation: barGrow 0.75s ease-out 0.16s both;"></rect><circle cx="54" cy="60" r="24" fill="#38BDF8" opacity="0.14" style="animation: scaleIn 0.45s ease-out 0.2s both;"></circle><g transform="translate(42 48)" style="animation: fadeIn 0.45s ease-out 0.28s both;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#122337"></path></g><text x="94" y="47" font-family="JetBrains Mono" font-size="10" fill="#60758A" font-weight="600" letter-spacing="1.3" style="animation: fadeInUp 0.45s ease-out 0.26s both;">CONTACT / 01</text><text x="94" y="68" font-family="JetBrains Mono" font-size="12" fill="#38BDF8" font-weight="700" style="animation: fadeInUp 0.45s ease-out 0.32s both;">EMAIL</text><text x="94" y="91" font-family="JetBrains Mono" font-size="15" fill="#122337" font-weight="600" style="animation: fadeInUp 0.45s ease-out 0.38s both;">pitchanliam@gmail.com</text><line x1="94" y1="101" x2="608" y2="101" stroke="#D8E3ED" stroke-width="1" style="animation: fadeIn 0.45s ease-out 0.44s both;"></line><text x="514" y="69" font-family="JetBrains Mono" font-size="10" fill="#60758A" font-weight="600" letter-spacing="0.8" style="animation: fadeIn 0.45s ease-out 0.48000000000000004s both;">SEND EMAIL</text><path d="M0 0 L7 7 L0 14" stroke="#38BDF8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(596, 61)" style="animation: fadeIn 0.45s ease-out 0.5s both;"></path>
+<rect width="100%" height="2" fill="url(#accentGradient)" opacity="0.8" style="transform-origin:left; animation: barGrow 0.7s ease-out both;" />
+<rect x="10" y="10" width="610" height="100" rx="18" fill="#F7F7F4" stroke="#E2E4DE" stroke-width="1" filter="url(#softShadow)" style="animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s both;"></rect><rect x="10" y="10" width="610" height="3" rx="2" fill="url(#accentGradient)" style="animation: barGrow 0.75s ease-out 0.16s both;"></rect><circle cx="54" cy="60" r="24" fill="#58745F" opacity="0.14" style="animation: scaleIn 0.45s ease-out 0.2s both;"></circle><g transform="translate(42 48)" style="animation: fadeIn 0.45s ease-out 0.28s both;"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#252922"></path></g><text x="94" y="47" font-family="JetBrains Mono" font-size="10" fill="#70766D" font-weight="600" letter-spacing="1.3" style="animation: fadeInUp 0.45s ease-out 0.26s both;">CONTACT / 01</text><text x="94" y="68" font-family="JetBrains Mono" font-size="12" fill="#58745F" font-weight="700" style="animation: fadeInUp 0.45s ease-out 0.32s both;">EMAIL</text><text x="94" y="91" font-family="JetBrains Mono" font-size="15" fill="#252922" font-weight="600" style="animation: fadeInUp 0.45s ease-out 0.38s both;">pitchanliam@gmail.com</text><line x1="94" y1="101" x2="608" y2="101" stroke="#E2E4DE" stroke-width="1" style="animation: fadeIn 0.45s ease-out 0.44s both;"></line><text x="514" y="69" font-family="JetBrains Mono" font-size="10" fill="#70766D" font-weight="600" letter-spacing="0.8" style="animation: fadeIn 0.45s ease-out 0.48000000000000004s both;">SEND EMAIL</text><path d="M0 0 L7 7 L0 14" stroke="#58745F" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(596, 61)" style="animation: fadeIn 0.45s ease-out 0.5s both;"></path>
 <style>
 @keyframes fadeInUp {
   0% { opacity: 0; transform: translateY(15px); }

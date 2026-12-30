@@ -76,16 +76,16 @@ test.describe('Card module functions', () => {
     assert.ok(textContent.includes('SEB'), 'Header contains "SEB" in text content');
   });
 
-  test('headerCard: contains the animated avatar and tech-grid accents', async () => {
+  test('headerCard: contains the animated avatar and restrained visual styling', async () => {
     const svg = await renderModule.headerCard(data, config, 'light');
     const circleCount = countInSVG(svg, '<circle');
-    assert.ok(circleCount >= 8, `Header has avatar and circuit nodes, got ${circleCount}`);
-    assert.ok(svg.includes('techGrid'), 'Header uses the shared technical grid');
-    assert.ok(svg.includes('M910 62H1034V105H1095'), 'Header includes circuit-style traces');
-    assert.ok(svg.includes('stroke="url(#accentGradient)"'), 'Avatar has the animated accent ring');
+    assert.ok(circleCount >= 3, `Header has avatar and location details, got ${circleCount}`);
+    assert.ok(!svg.includes('techGrid'), 'Header avoids a decorative background grid');
+    assert.ok(!svg.includes('M910 62H1034V105H1095'), 'Header avoids circuit-style traces');
+    assert.ok(svg.includes('stroke="#58745F"'), 'Avatar uses the muted green accent');
     assert.ok(svg.includes('href="data:image/png;base64,'), 'Header embeds the profile avatar image');
     assert.ok(svg.includes('clip-path="url(#avatarClip)"'), 'Avatar is cropped to a circle');
-    assert.ok(svg.includes('ringReveal 1.15s'), 'Avatar ring draws in visibly on first load');
+    assert.ok(svg.includes('ringReveal 0.9s'), 'Avatar ring draws in on first load');
   });
 
   test('headerCard: contains role and location', async () => {
