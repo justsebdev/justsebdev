@@ -1,57 +1,67 @@
-<h1 align="center">
-  <img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/header-light.svg" alt="Header Card" width="1280" />
-</h1>
-
 <div align="center">
 
 ---
 
-## 👋 Hi there! I'm **SEB**
+## 👋 Hi, I'm SEB
 
-**Full-stack developer** building systems, web apps, and exploring new technologies.
+A full-stack developer building systems, web apps, and exploring new technologies.
 
-📍 **Manila, Philippines** | 💻 **Open Source Enthusiast** | 🦀 **Rust + Web Tech**
-
----
-
-### 🚀 Tech Stack
-
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/stack-light.svg" alt="Stack Card" width="630">
+![Header Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/header-light.svg)
 
 ---
 
-### 📊 Development Stats
+## 📊 Development Activity
 
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/stats-light.svg" alt="Stats Card" width="630">
-
----
-
-### 🌐 Languages & Contributions
-
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/languages-light.svg" alt="Languages Card" width="630">
-
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/streak-light.svg" alt="Streak Card" width="1280">
+![Stats Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/stats-light.svg)
 
 ---
 
-### 📂 Featured Projects
+## 💻 Tech Stack
 
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/projects-light.svg" alt="Projects Card" width="630">
-
----
-
-### 🔗 Find Me At
-
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/links-light.svg" alt="Links Card" width="630">
+![Stack Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/stack-light.svg)
 
 ---
 
-### 📝 About Me
+## 🌍 Languages
 
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/about-light.svg" alt="About Card" width="1280">
+![Languages Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/languages-light.svg)
 
 ---
 
-<img src="https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/footer-light.svg" alt="Footer Card" width="1280">
+## 🔥 Contribution Streak
+
+![Streak Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/streak-light.svg)
+
+---
+
+## 🚀 Projects
+
+![Projects Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/projects-light.svg)
+
+---
+
+## 🔗 Connect
+
+![Links Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/links-light.svg)
+
+---
+
+## 📝 About
+
+![About Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/about-light.svg)
+
+---
+
+## 🚀 Git Status
+
+![Footer Card](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/footer-light.svg)
+
+</div>
+
+---
+
+<div align="center">
+
+[![Profile Cards](https://raw.githubusercontent.com/justsebdev/justsebdev/main/profile/cards/stats-light.svg)](https://github.com/justsebdev)
 
 </div>
